@@ -1,0 +1,62 @@
+# Cada vez que se suben archivos a subir/ (o se cambia la página), procesa los archivos del juego y publica la página.
+name: Actualizar y publicar
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: ¿Hay archivos nuevos en subir/?
+        id: hay
+        run: |
+          if find subir -type f ! -iname 'readme*' | grep -q .; then echo "si=1" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/setup-python@v5
+        if: steps.hay.outputs.si
+        with:
+          python-version: '3.12'
+
+      - name: Procesar archivos del juego
+        if: steps.hay.outputs.si
+        run: |
+          pip install -r tools/requirements.txt
+          python tools/actualizar.py
+
+      - name: Guardar los cambios
+        if: steps.hay.outputs.si
+        run: |
+          git config user.name "dls-ermer-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Actualizar datos del juego" || echo "sin cambios"
+          git push
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  publicar:
+    needs: actualizar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4
