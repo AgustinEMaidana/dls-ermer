@@ -417,6 +417,7 @@ footer p{margin:0;color:var(--muted);font-size:12.5px;max-width:60ch}
 .presets{display:flex;gap:6px;flex-wrap:wrap}
 .presets .btn{height:36px;font-size:13px}
 .check.sm{padding:7px 10px;font-size:13px}
+@media (max-width:720px){.statgrid{display:none!important}}   /* en el celular se elige tocando los círculos del panel */
 .statgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .statgrid button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2)}
 .statgrid button .k{font-family:var(--f-display);font-weight:700;font-size:16px;letter-spacing:.05em}
@@ -1514,8 +1515,8 @@ function pickGcStat(e){
   const b=e.target.closest("[data-gst]"); if(!b) return;
   S.sel=b.dataset.gst; renderSim();
   // en el celular el editor queda abajo: lo acerca a la vista
-  const ed=$("#simStats"), r=ed.getBoundingClientRect();
-  if(r.top>innerHeight*.75||r.bottom<0) ed.scrollIntoView({behavior:"smooth",block:"start"});
+  const ed=$("#simPanel"), r=ed.getBoundingClientRect();
+  if(r.bottom>innerHeight||r.top<0) ed.scrollIntoView({behavior:"smooth",block:"end"});
 }
 $("#simCard").addEventListener("click",pickGcStat);
 $("#simCard").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.closest("[data-gst]")){e.preventDefault();pickGcStat(e)}});
