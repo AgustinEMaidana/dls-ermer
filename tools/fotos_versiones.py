@@ -100,7 +100,7 @@ def hojas_nuevas(nombres, log=print):
     for n in nuevas:
         im = Image.open(os.path.join(CACHE, n + '.webp'))
         (wide if im.width > im.height * 1.1 else sq).append(n)
-    usadas = {r.split(':')[0] for r in mapa.values()}
+    usadas = {r.split(':')[0].split('/')[-1] for r in mapa.values()}
     def armar(lista, pre, tw, th, per, cols):
         k = 0
         for c in range(math.ceil(len(lista) / per)):
