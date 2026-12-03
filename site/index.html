@@ -110,6 +110,9 @@ kbd{font-family:var(--f-mono);font-size:11px;padding:1px 6px;border-radius:5px;b
 .combo-list{position:absolute;left:0;right:0;top:calc(100% + 4px);max-height:260px;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);z-index:40;padding:4px;margin:0;list-style:none}
 .combo-list li{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:7px;cursor:pointer}
 .combo-list li[aria-selected="true"],.combo-list li:hover{background:var(--accent-soft)}
+.combo-list .av{flex:none;width:34px;height:34px;border-radius:50%;overflow:hidden;background:var(--tier,var(--line));display:grid;place-items:center;font-size:11px;font-weight:700;color:#111}
+.combo-list .av .ph{display:block;width:100%;height:100%;background-repeat:no-repeat}
+#lQ{max-height:min(380px,50vh)}
 .combo-list li .n{margin-left:auto;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
 .flag{font-size:16px;line-height:1;width:20px;text-align:center;flex:none;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:3px}
@@ -653,9 +656,10 @@ footer p{margin:0;color:var(--muted);font-size:12.5px;max-width:60ch}
       <div class="control"><select id="fVersion"></select></div>
     </div>
 
-    <div class="field">
+    <div class="field combo" id="comboQ">
       <label for="fQ" data-i18n="searchName">Buscar por nombre</label>
       <div class="control"><svg class="i muted"><use href="#i-search"/></svg><input id="fQ" type="search" autocomplete="off" data-i18n-ph="searchPh"><kbd>/</kbd></div>
+      <ul class="combo-list" id="lQ" role="listbox" hidden></ul>
     </div>
 
     <div class="field">
@@ -1560,6 +1564,27 @@ $("#pPhys").onclick=()=>preset("fit"); $("#pTech").onclick=()=>preset("tech"); $
     else if(e.key==="Escape"){close();input.blur()}});
   list.addEventListener("mousedown",e=>{const li=e.target.closest("li[data-i]");if(li){e.preventDefault();pick(+li.dataset.i)}});
   $("#simClear").onclick=()=>{S.id=null;S.d={};input.value="";$("#simClear").hidden=true;renderSim()};
+})();
+
+/* Buscador de Jugadores: sugerencias mientras escribís (como en el simulador) */
+(function qCombo(){
+  const input=$("#fQ"), list=$("#lQ"); let items=[], idx=-1;
+  input.setAttribute("role","combobox"); input.setAttribute("aria-controls","lQ"); input.setAttribute("aria-autocomplete","list");
+  const open=()=>{const q=norm(input.value.trim()); if(q.length<2){list.hidden=true;return}
+    items=cur().filter(p=>(!p.hidden||F.hid)&&norm(p.name).includes(q)).sort((a,b)=>b.precise-a.precise).slice(0,30); idx=-1;
+    list.innerHTML=items.length?items.map((p,i)=>`<li role="option" data-i="${i}" aria-selected="false"><span class="av" style="--tier:${tierVar(p.type)}">${photoOf(p)?`<span class="ph" style="${spriteStyle(p)}"></span>`:esc(initials(p.name))}</span><span>${esc(p.name)}<br><small style="color:var(--muted)">${esc(cardLabel(p))}</small></span><span class="n">${p.pos} · <b>${p.ovr}</b></span></li>`).join(""):`<li aria-disabled="true" style="color:var(--muted)">${t("emptyT")}</li>`;
+    list.hidden=false; input.setAttribute("aria-expanded","true")};
+  const close=()=>{list.hidden=true;input.setAttribute("aria-expanded","false")};
+  const pick=i=>{const p=items[i]; if(!p) return; close(); input.blur(); closeOverlays(); openPlayer(p.id)};
+  input.addEventListener("input",open);
+  input.addEventListener("focus",open);
+  input.addEventListener("blur",()=>setTimeout(close,150));
+  input.addEventListener("keydown",e=>{
+    if(list.hidden) { if(e.key==="Enter"){e.preventDefault();input.blur();closeOverlays()} return }
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();idx=clamp(idx+(e.key==="ArrowDown"?1:-1),0,items.length-1);list.querySelectorAll("li").forEach((li,i)=>li.setAttribute("aria-selected",i===idx));const li=list.querySelector(`[data-i="${idx}"]`);if(li)li.scrollIntoView({block:"nearest"})}
+    else if(e.key==="Enter"){e.preventDefault(); if(idx>=0) pick(idx); else {close();input.blur();closeOverlays()}}
+    else if(e.key==="Escape"){close()}});
+  list.addEventListener("mousedown",e=>{const li=e.target.closest("li[data-i]");if(li){e.preventDefault();pick(+li.dataset.i)}});
 })();
 
 /* ============ MI EQUIPO ============ */
