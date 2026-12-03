@@ -122,6 +122,95 @@ kbd{font-family:var(--f-mono);font-size:11px;padding:1px 6px;border-radius:5px;b
 .pager button:hover{border-color:var(--accent)}
 .pager button[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff}
 .pager .gap{color:var(--muted);padding:0 2px}
+/* entrenamiento */
+.tr-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.tr-top h3{margin:0;font-family:var(--f-display);font-size:20px;letter-spacing:.03em}
+.tr-top label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-weight:600}
+.tr-top select{height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2,var(--surface));color:var(--text);padding:0 8px;font:inherit}
+.tr-cat{margin-top:14px}
+.tr-cat-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.tr-cat-h b{font-family:var(--f-display);font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+.tr-cat-h span{font-size:12px;color:var(--muted);font-weight:700}
+.tr-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.coach{display:flex;flex-direction:column;border:0;border-radius:14px;overflow:hidden;cursor:pointer;padding:0;color:#10233a;text-align:center;font:inherit;transition:transform .1s,filter .12s;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.coach:hover{filter:brightness(1.06)} .coach:active{transform:scale(.97)}
+.coach[disabled]{filter:grayscale(.8) opacity(.55);cursor:not-allowed}
+.coach.common{background:linear-gradient(180deg,#e2e8ef,#a9b6c4)} .coach.rare{background:linear-gradient(180deg,#9fe0ff,#3aa3e3)} .coach.legendary{background:linear-gradient(180deg,#ffe98a,#f5b800)}
+.coach .cr{font-family:var(--f-display);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:8px 4px 2px}
+.coach .ce{background:rgba(15,23,42,.5);color:#fff;font-weight:700;font-size:11px;line-height:1.5;padding:6px 4px;margin-top:6px;text-transform:uppercase}
+.coach .ce b{display:block;font-family:var(--f-display);font-size:16px}
+.coach .cp{margin:7px;border-radius:8px;padding:6px 4px;background:linear-gradient(180deg,#8cf23a,#4fc415 55%,#36a80b);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;gap:5px;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.coin-s{display:inline-block;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#f2c230 45%,#c88d00);flex:none}
+.tr-gain{margin-top:14px;border-radius:12px;padding:12px;background:var(--accent-soft)}
+.tr-gain.bonus{background:linear-gradient(90deg,rgba(255,200,0,.25),rgba(255,120,0,.18))}
+.tr-gain h4{margin:0 0 6px;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.tr-gain .gl{display:flex;flex-wrap:wrap;gap:6px}
+.tr-gain .gl span{background:var(--surface);border-radius:8px;padding:4px 8px;font-weight:700;font-size:13px}
+.tr-gain .gl span em{font-style:normal;color:var(--good)}
+.tr-sum{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:12px}
+.tr-sum h4{margin:0 0 8px;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.tr-sum table{width:100%;border-collapse:collapse;font-size:13px}
+.tr-sum td,.tr-sum th{padding:5px 4px;text-align:left;border-bottom:1px solid var(--line)}
+.tr-sum th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.tr-sum td.r,.tr-sum th.r{text-align:right}
+.tr-sum tfoot td{font-weight:800;border:0;padding-top:8px}
+.sp-pick{display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+.sp-pick .opts{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center}
+.sp-pick .opts button{min-width:110px;padding:14px 10px;border-radius:14px;border:2px solid var(--line);background:var(--surface);font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.sp-pick .opts button b{font-family:var(--f-display);font-size:20px}
+.sp-pick .opts button:hover{border-color:var(--accent)}
+.sp-pick .picked{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.sp-pick .picked span{background:var(--accent-soft);border-radius:8px;padding:3px 8px;font-weight:700;font-size:12px}
+/* eventos */
+.evv{padding-block:14px 30px}
+.ev-tabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.ev-tabs button{display:flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:600 14px/1 inherit;cursor:pointer}
+.ev-tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.ev-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;margin-bottom:12px}
+.ev-bar .status-tabs{margin:0}
+.ev-count{font-size:13px;font-weight:700;color:var(--muted)}
+.ev-feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:12px}
+.ev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.evc{position:relative;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--surface);cursor:pointer;text-align:left;padding:0;font:inherit;color:var(--text)}
+.evc:hover{border-color:var(--accent)}
+.evc .art{position:relative;height:130px;display:grid;place-items:center;background:linear-gradient(160deg,#1b2b4f,#0d1730)}
+.evc .art img{max-height:104px;max-width:80%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+.evc .badge{position:absolute;top:8px;right:8px;font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;color:#fff;background:#64748b}
+.evc .badge.on{background:#16a34a} .evc .badge.next{background:#0ea5e9}
+.evc .cost{position:absolute;top:8px;left:8px;display:flex;align-items:center;gap:5px;font-size:12px;font-weight:800;color:#fff;background:rgba(0,0,0,.45);border-radius:999px;padding:3px 9px}
+.evc .xp{position:absolute;left:10px;bottom:8px;font-size:11px;font-weight:900;color:#3a2a00;background:#ffd34d;border-radius:999px;padding:2px 7px}
+.evc .bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:5px}
+.evc .fmt{align-self:flex-start;font-size:11px;font-weight:800;color:#fff;border-radius:6px;padding:2px 7px}
+.evc h4{margin:0;font-size:17px;font-family:var(--f-display);letter-spacing:.02em}
+.evc .ln{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.evc .ln.t{color:var(--accent);font-weight:700}
+.evc .teams{display:flex;gap:4px;flex-wrap:wrap}
+.evc .teams img{width:20px;height:20px;object-fit:contain}
+.evc .tn{margin-top:4px;align-self:flex-start;font-size:12px;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:3px 10px}
+.evf{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;padding:16px;border-radius:18px;background:linear-gradient(135deg,#13234a,#0b1530);color:#fff;border:2px solid #16a34a;cursor:pointer;text-align:left;font:inherit}
+.evf.next{border-color:#f59e0b}
+.evf img{width:120px;height:120px;object-fit:contain}
+.evf .st{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:3px 10px;background:#16a34a;margin-bottom:6px}
+.evf.next .st{background:#f59e0b}
+.evf h3{margin:0 0 4px;font-family:var(--f-display);font-size:26px}
+.evf p{margin:2px 0;font-size:13.5px;opacity:.9}
+.evf .cd{display:flex;gap:6px;margin-top:8px}
+.evf .cd span{background:rgba(255,255,255,.1);border-radius:8px;padding:5px 9px;text-align:center;font-size:10px;line-height:1.2}
+.evf .cd b{display:block;font-size:18px;font-family:var(--f-display)}
+.evf .bar{height:6px;border-radius:9px;background:rgba(255,255,255,.15);margin-top:8px;overflow:hidden}
+.evf .bar i{display:block;height:100%;background:#22c55e}
+@media (max-width:520px){.evf{grid-template-columns:72px 1fr;gap:12px}.evf img{width:72px;height:72px}.evf h3{font-size:20px}.ev-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.evc .art{height:96px}.evc .art img{max-height:76px}.evc h4{font-size:15px}}
+.passc .art{height:150px}
+.ev-det h4{margin:16px 0 8px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ev-det .kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.ev-det .kv div{background:var(--surface-2,var(--accent-soft));border-radius:10px;padding:8px 10px;font-size:13px}
+.ev-det .kv div span{display:block;font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase}
+.ev-det .rw{display:flex;flex-direction:column;gap:6px}
+.ev-det .rw div{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px}
+.ev-det .rw div b{min-width:70px}
+.ev-det .pl{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.ev-det .pl button{border:0;background:none;padding:0;cursor:pointer;font:inherit;color:inherit;text-align:center}
+.ev-det .pl small{display:block;font-size:12px;color:var(--muted);margin-top:2px}
 .combo-list li .n{margin-left:auto;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
 .flag{font-size:16px;line-height:1;width:20px;text-align:center;flex:none;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:3px}
@@ -598,8 +687,10 @@ footer p{margin:0;color:var(--muted);font-size:12.5px;max-width:60ch}
 
 <nav class="views wrap" role="tablist" aria-label="Secciones">
   <a class="vtab" href="#simulador" role="tab" data-view="simulador"><svg class="i"><use href="#i-bolt"/></svg><span data-i18n="navSim">Simulador de mejoras</span></a>
+  <a class="vtab" href="#entrenamiento" role="tab" data-view="entrenamiento"><svg class="i"><use href="#i-cards"/></svg><span data-i18n="navTrain">Entrenamiento</span></a>
   <a class="vtab" href="#jugadores" role="tab" data-view="jugadores"><svg class="i"><use href="#i-users"/></svg><span data-i18n="navPlayers">Jugadores</span></a>
   <a class="vtab" href="#equipo" role="tab" data-view="equipo"><svg class="i"><use href="#i-trophy"/></svg><span data-i18n="navTeam">Mi equipo</span></a>
+  <a class="vtab" href="#eventos" role="tab" data-view="eventos"><svg class="i"><use href="#i-clock"/></svg><span data-i18n="navEvents">Eventos</span></a>
 </nav>
 
 <section class="wrap sim" id="viewSim" aria-label="Simulador de mejoras">
@@ -620,7 +711,8 @@ footer p{margin:0;color:var(--muted);font-size:12.5px;max-width:60ch}
     <div class="panel" id="simCard"></div>
   </div>
   <div class="sim-col">
-    <div class="panel">
+    <div class="panel" id="trainBox" hidden></div>
+    <div class="panel" id="simMain">
       <div class="sim-bar">
         <label class="check sm" for="simDec"><input type="checkbox" id="simDec"><span data-i18n="hideDec">Ocultar decimales</span></label>
         <div class="presets">
@@ -634,6 +726,14 @@ footer p{margin:0;color:var(--muted);font-size:12.5px;max-width:60ch}
     </div>
     <div class="panel" id="simDev"></div>
   </div>
+</section>
+
+<section class="wrap evv" id="viewEvents" aria-label="Eventos" hidden>
+  <div class="ev-tabs" id="evTabs" role="tablist"></div>
+  <div class="panel ev-bar"><div class="status-tabs" id="evStatus" role="group"></div><span class="ev-count" id="evCount"></span></div>
+  <div id="evFeat" class="ev-feat"></div>
+  <div id="evGrid" class="ev-grid"></div>
+  <p class="dev-hint" id="evNote"></p>
 </section>
 
 <section class="wrap team" id="viewTeam" aria-label="Mi equipo" hidden>
@@ -751,7 +851,7 @@ footer p{margin:0;color:var(--muted);font-size:12.5px;max-width:60ch}
 
 <footer>
   <div class="wrap">
-    <p data-i18n="disclaimer">Sitio de fans no oficial. Dream League Soccer es una marca de First Touch Games. Datos extraídos del juego (versión 160); el OVR es un cálculo aproximado.</p>
+    <p data-i18n="disclaimer">Sitio de fans no oficial. Dream League Soccer es una marca de First Touch Games. Datos de jugadores y eventos de dls-hung1001.io.vn; el OVR es un cálculo aproximado.</p>
   </div>
 </footer>
 
@@ -791,14 +891,14 @@ const NOTES = [
 /* ============ I18N ============ */
 const I18N = {
   es:{menu:"Menú",brandSub:"Jugadores",online:"en línea",onlineDemo:"Contador de demostración: conectalo a tu servidor",community:"Comunidad",donate:"Apoyar el proyecto",about:"Acerca de y cómo usar",notes:"Notas de versión",theme:"Cambiar tema claro/oscuro",language:"Idioma",
-    navTeam:"Mi equipo",teamClear:"Vaciar",bench:"Suplentes",teamHint:"Tocá un lugar de la cancha para elegir un jugador. El punto verde indica que juega en su posición, el amarillo en una parecida y el rojo fuera de posición.",teamOvr:"Media del equipo",teamAtk:"Ataque",teamMid:"Medio",teamDef:"Defensa",teamValue:"Valor",teamCount:"Titulares",pickTitle:"Elegir jugador",onlyPos:"Solo esta posición",removeP:"Sacar",teamDefault:"Mi equipo",progress:"Progreso por versión",progressOne:"Por ahora hay una sola versión cargada. Cuando subas la próxima, acá vas a ver cómo cambió esta carta.",progressSpecial:"Las cartas especiales no cambian entre versiones.",notInVer:"no estaba",navPlayers:"Jugadores",navFavs:"Mis favoritos",navCompare:"Comparador",navSeason:"Temporada y eventos",filters:"Filtros",close:"Cerrar",clear:"Borrar",viewing:"Viendo",version:"Versión",latestData:"Última versión, datos actuales",oldData:"Versión anterior, datos históricos",
+    navTeam:"Mi equipo",navTrain:"Entrenamiento",navEvents:"Eventos",coachHint:"Usá un entrenador para ver qué estadísticas sube.",teamClear:"Vaciar",bench:"Suplentes",teamHint:"Tocá un lugar de la cancha para elegir un jugador. El punto verde indica que juega en su posición, el amarillo en una parecida y el rojo fuera de posición.",teamOvr:"Media del equipo",teamAtk:"Ataque",teamMid:"Medio",teamDef:"Defensa",teamValue:"Valor",teamCount:"Titulares",pickTitle:"Elegir jugador",onlyPos:"Solo esta posición",removeP:"Sacar",teamDefault:"Mi equipo",progress:"Progreso por versión",progressOne:"Por ahora hay una sola versión cargada. Cuando subas la próxima, acá vas a ver cómo cambió esta carta.",progressSpecial:"Las cartas especiales no cambian entre versiones.",notInVer:"no estaba",navPlayers:"Jugadores",navFavs:"Mis favoritos",navCompare:"Comparador",navSeason:"Temporada y eventos",filters:"Filtros",close:"Cerrar",clear:"Borrar",viewing:"Viendo",version:"Versión",latestData:"Última versión, datos actuales",oldData:"Versión anterior, datos históricos",
     searchName:"Buscar por nombre",searchPh:"Ej.: Paredes, Mbappé…",position:"Posición",cardType:"Tipo de carta",country:"País",club:"Club",allCountries:"Todos los países",allClubs:"Todos los clubes",foot:"Pie hábil",footAll:"Todos",footL:"Zurdo",footR:"Diestro",
     ovrRange:"Rango de OVR",height:"Altura (cm)",ovrMin:"OVR mínimo",ovrMax:"OVR máximo",hMin:"Altura mínima",hMax:"Altura máxima",onlyFavs:"Solo mis favoritos",reset:"Restablecer filtros",share:"Compartir",shareTip:"Copiar un enlace con estos filtros",
     players1:"jugador encontrado",playersN:"jugadores encontrados",allPos:"Todas las posiciones",allTypes:"Todos los tipos de carta",
     stAll:"Todas",stIngame:"En el juego",stMarket:"En venta",stNomarket:"No en venta",stRemoved:"Retiradas",
     sortBy:"Ordenar",showMore:"Mostrar {n} más",compareTray:"Comparar",compareGo:"Comparar",addFav:"Añadir a favoritos",remFav:"Quitar de favoritos",pickCmp:"Elegir para comparar",cmpShort:"Comparar",
     mkMarket:"En el mercado",mkNo:"No se vende",mkRemoved:"Retirada",emptyT:"Sin resultados",emptyP:"Ningún jugador coincide con estos filtros. Probá ampliar el rango de OVR o quitar algún filtro.",
-    disclaimer:"Sitio de fans no oficial. Dream League Soccer es una marca de First Touch Games. Datos extraídos del juego (versión 160); el OVR es un cálculo aproximado.",
+    disclaimer:"Sitio de fans no oficial. Dream League Soccer es una marca de First Touch Games. Datos de jugadores y eventos de dls-hung1001.io.vn; el OVR es un cálculo aproximado.",
     gGK:"Porteros",gDF:"Defensas",gMF:"Mediocampistas",gFW:"Delanteros",
     tN:"Normal",tDS:"Dynamic Star",tCP:"Champion",tWW:"World Winners",tWCH:"World Cup Heroes",tT26:"Team of 26",tT25:"Team of 2025",tDS25:"Dream Star 25",tDS26:"Dream Star 26",tCH:"Cult Heroes",tKO:"Kick Off",tKOS:"Kick Off Star 27",tSP:"Pase de temporada",tC:"Clásica",
     sOvrD:"OVR: mayor a menor",sOvrA:"OVR: menor a mayor",sNameA:"Nombre: A → Z",sNameD:"Nombre: Z → A",sHD:"Altura: más alto",sHA:"Altura: más bajo",sSpd:"Velocidad",sSht:"Disparo",sPas:"Pase",sTck:"Entrada",
@@ -816,7 +916,7 @@ const I18N = {
     showHidden:"Incluir ficticios y plantillas",stBase:"Base",stSpecial:"Especiales",noClub:"Sin club en el juego",footB:"Ambos",age:"Edad",rarity:"Rareza",otherCards:"Otras cartas de este jugador",loading:"Cargando jugadores…",tCOM:"Común",tRAR:"Rara",tLEG:"Legendaria",tSPE:"Especial",tT26:"Team of 26",tKOS:"Kick Off Star 27",
     communityBody:"Sumate a la comunidad para hablar de fichajes, eventos y plantillas.",donateBody:"Si la página te sirve, podés apoyar el mantenimiento del sitio.",alias:"Alias",openLink:"Abrir enlace"},
   en:{menu:"Menu",brandSub:"Players",online:"online",onlineDemo:"Demo counter: connect it to your server",community:"Community",donate:"Support the project",about:"About & how to use",notes:"Release notes",theme:"Toggle light/dark theme",language:"Language",
-    navTeam:"My team",teamClear:"Clear",bench:"Substitutes",teamHint:"Tap a spot on the pitch to pick a player. Green dot: natural position, yellow: similar, red: out of position.",teamOvr:"Team rating",teamAtk:"Attack",teamMid:"Midfield",teamDef:"Defence",teamValue:"Value",teamCount:"Starters",pickTitle:"Pick a player",onlyPos:"Only this position",removeP:"Remove",teamDefault:"My team",progress:"Progress by version",progressOne:"Only one version loaded so far. When you upload the next one you will see how this card changed.",progressSpecial:"Special cards don't change between versions.",notInVer:"not in",navPlayers:"Players",navFavs:"My favorites",navCompare:"Compare",navSeason:"Season & events",filters:"Filters",close:"Close",clear:"Clear",viewing:"Viewing",version:"Version",latestData:"Latest version, current data",oldData:"Older version, historical data",
+    navTeam:"My team",navTrain:"Training",navEvents:"Events",coachHint:"Use a coach to see which stats it upgrades.",teamClear:"Clear",bench:"Substitutes",teamHint:"Tap a spot on the pitch to pick a player. Green dot: natural position, yellow: similar, red: out of position.",teamOvr:"Team rating",teamAtk:"Attack",teamMid:"Midfield",teamDef:"Defence",teamValue:"Value",teamCount:"Starters",pickTitle:"Pick a player",onlyPos:"Only this position",removeP:"Remove",teamDefault:"My team",progress:"Progress by version",progressOne:"Only one version loaded so far. When you upload the next one you will see how this card changed.",progressSpecial:"Special cards don't change between versions.",notInVer:"not in",navPlayers:"Players",navFavs:"My favorites",navCompare:"Compare",navSeason:"Season & events",filters:"Filters",close:"Close",clear:"Clear",viewing:"Viewing",version:"Version",latestData:"Latest version, current data",oldData:"Older version, historical data",
     searchName:"Search by name",searchPh:"e.g. Paredes, Mbappé…",position:"Position",cardType:"Card type",country:"Country",club:"Club",allCountries:"All countries",allClubs:"All clubs",foot:"Preferred foot",footAll:"All",footL:"Left",footR:"Right",
     ovrRange:"OVR range",height:"Height (cm)",ovrMin:"Minimum OVR",ovrMax:"Maximum OVR",hMin:"Minimum height",hMax:"Maximum height",onlyFavs:"Only my favorites",reset:"Reset filters",share:"Share",shareTip:"Copy a link with these filters",
     players1:"player found",playersN:"players found",allPos:"All positions",allTypes:"All card types",
@@ -1404,7 +1504,7 @@ const SIM = {
 };
 const ABBR = {es:{spd:"VEL",acc:"ACE",sta:"RES",str:"FUE",ctl:"CON",pas:"PAS",sht:"DIS",tck:"ENT",han:"MAN",ref:"REA"},
               en:{spd:"SPE",acc:"ACC",sta:"STA",str:"STR",ctl:"CON",pas:"PAS",sht:"SHO",tck:"TAC",han:"GKH",ref:"GKR"}};
-const S = {id:null, d:{}, sel:null, ver:null, dec:store.get("simDec",false)};
+const S = {id:null, d:{}, sel:null, ver:null, mode:"manual", dec:store.get("simDec",false)};
 const simData = ()=>dataOf(S.ver||VERSIONS[0].id);
 const simP = ()=>S.id?simData().find(p=>p.id===S.id):null;
 const keysOf = p=>p.pos==="GK"?GK_KEYS:OUT_KEYS;
@@ -1429,7 +1529,7 @@ function nextVal(p,k,add){
 function canUp(p,k){return upgOf(p).includes(k)&&curOf(p,k)<SIM.max&&nextVal(p,k,.1)>curOf(p,k)}
 function maxed(p){const u=upgOf(p);return u.length>0&&(SIM.budget-usedPts()<.05||u.every(k=>curOf(p,k)>=SIM.max))}
 function six(p){return !isGK(p)&&p.type!=="DS"&&SIM.six.reduce((a,k)=>a+(SIM.max-p.stats[k])*coefOf(p,k),0)<=SIM.budget+1e-9}
-function openSim(id){S.ver=F.ver; fillSimVer(); location.hash="simulador";selectSim(id);scrollTo({top:0,behavior:"smooth"})}
+function openSim(id){S.ver=F.ver; fillSimVer(); location.hash=S.mode==="train"?"entrenamiento":"simulador";selectSim(id);scrollTo({top:0,behavior:"smooth"})}
 function fillSimVer(){
   const sel=$("#simVer"); if(!sel) return;
   sel.innerHTML=VERSIONS.map(v=>`<option value="${v.id}">${esc(v.label)}${v.latest?" ★":""}</option>`).join("");
@@ -1442,7 +1542,7 @@ async function setSimVer(ver){
   if(keep) selectSim(S.id); else {S.id=null; S.d={}; $("#simQ").value=""; $("#simClear").hidden=true; renderSim()}
 }
 function selectSim(id,d){
-  S.id=id; S.d={}; const p=simP(); if(!p){S.id=null;renderSim();return}
+  S.id=id; S.d={}; resetTrain(); const p=simP(); if(!p){S.id=null;renderSim();return}
   S.sel=isGK(p)?"ref":keysOf(p)[0];
   if(d) for(const k in d) if(upgOf(p).includes(k)) setVal(p,k,Math.min(SIM.max,p.stats[k]+d[k]/10));
   $("#simQ").value=p.name; $("#simClear").hidden=false; renderSim();
@@ -1466,6 +1566,7 @@ function preset(kind){
 }
 function renderSim(){
   const p=simP();
+  const trm=S.mode==="train"; $("#simMain").hidden=trm; $("#trainBox").hidden=!trm; if(trm) renderTrain(p);
   $("#simSugg").innerHTML=SIM.suggested.map(n=>simData().find(x=>x.name===n&&!x.special)).filter(Boolean).map(x=>`<button type="button" data-sim="${x.id}" aria-pressed="${x.id===S.id}" style="--tier:${tierVar(x.type)}"><span class="av">${photoOf(x)?`<span class="ph" style="${spriteStyle(x)}"></span>`:esc(initials(x.name))}</span><span class="n">${esc(x.name.split(" ").slice(-1)[0])}</span></button>`).join("");
   const gk=p&&isGK(p), locked=p&&!upgOf(p).length;
   $("#pFull6").textContent=gk?t("pBalance"):t("pFull6");
@@ -1560,7 +1661,7 @@ $("#simPanel").addEventListener("click",e=>{
 $("#simPanel").addEventListener("input",e=>{if(e.target.id==="simRange"){const p=simP(),k=S.sel,want=p.stats[k]+(+e.target.value)/10,c=curOf(p,k);setVal(p,k,want>c?nextVal(p,k,want-c):want);renderSim();const r=$("#simRange");r&&r.focus()}});
 $("#simDev").addEventListener("click",e=>{
   const b=e.target.closest("[data-dev]"); if(!b) return; const a=b.dataset.dev, p=simP();
-  if(a==="reset"){S.d={};renderSim()}
+  if(a==="reset"){S.d={};resetTrain();renderSim()}
   else if(a==="list") openBuilds();
   else if(a==="save"){const l=store.get("builds",[]);l.unshift({id:p.id,d:{...S.d},ovr:simOvr(p),at:Date.now()});store.set("builds",l.slice(0,50));toast(t("buildSaved"))}
   else if(a==="copy"){let base;try{base=location.origin&&location.origin!=="null"?location.origin+location.pathname:location.href.split("?")[0].split("#")[0]}catch(x){base=""}copyText(`${base}?sim=${p.id}&b=${buildParam()}${S.ver?"&sv="+S.ver:""}#simulador`)}
@@ -1609,6 +1710,202 @@ $("#pPhys").onclick=()=>preset("fit"); $("#pTech").onclick=()=>preset("tech"); $
     else if(e.key==="Escape"){close()}});
   list.addEventListener("mousedown",e=>{const li=e.target.closest("li[data-i]");if(li){e.preventDefault();pick(+li.dataset.i)}});
 })();
+
+/* ============ ENTRENAMIENTO (simulación con entrenadores, como en el juego) ============ */
+const CO={
+  price:{fitness:{common:25,rare:75,legendary:225},technical:{common:25,rare:75,legendary:225},gk:{common:15,rare:40,legendary:150},special:{common:90,rare:240,legendary:400}},
+  std:{common:[1,1],rare:[2,2],legendary:[3,3]}, gk:{common:[1,1],rare:[1,2],legendary:[2,3]}, special:{common:[2,1],rare:[3,2],legendary:[4,3]},
+  bonus:{common:.05,rare:.1,legendary:.2}, bonusX:1.5, recover:480, disc:[0,5,10,15,20,30],
+  pool:{fitness:["spd","acc","sta","str"],technical:["ctl","pas","sht","tck"],gk:["ref","han"]},
+  rar:["common","rare","legendary"]
+};
+const CO_TXT={es:{fitness:"Físico",technical:"Técnico",gk:"Arquero",special:"Especial",common:"Común",rare:"Raro",legendary:"Legendario"},
+              en:{fitness:"Fitness",technical:"Technical",gk:"Goalkeeper",special:"Special",common:"Common",rare:"Rare",legendary:"Legendary"}};
+const coT=k=>(CO_TXT[lang]||CO_TXT.es)[k]||k;
+const TR={log:[],rec:0,disc:store.get("trDisc",0),last:null,sp:null};
+const coEff=(cat,r)=>{const [count,inc]=(cat==="special"?CO.special:cat==="gk"?CO.gk:CO.std)[r];return {count,inc}};
+const coPrice=(cat,r)=>Math.floor(CO.price[cat][r]*(100-TR.disc)/100);
+const coCats=p=>!p||!upgOf(p).length?[]:p.special?["special"]:isGK(p)?["gk","special"]:["fitness","technical","special"];
+const coPool=(p,cat)=>cat==="special"?upgOf(p):CO.pool[cat].filter(k=>upgOf(p).includes(k));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function resetTrain(){TR.log=[];TR.rec=0;TR.last=null;TR.sp=null}
+/* Reparte la mejora de a 0.1 entre las estadísticas elegidas mientras queden puntos (igual que el juego) */
+function coApply(p,keys,inc){
+  const left={}, gains={}; keys.forEach(k=>left[k]=(left[k]||0)+Math.round(inc*10));
+  for(let again=true;again;){ again=false;
+    for(const k of Object.keys(left)){
+      if(left[k]<=0||curOf(p,k)>=SIM.max||leftPts()<=1e-9) continue;
+      S.d[k]=(S.d[k]||0)+1; left[k]--; gains[k]=r1((gains[k]||0)+.1); again=true;
+    }
+  }
+  return gains;
+}
+function useCoach(cat,r){
+  const p=simP(); if(!p) return;
+  const {count,inc}=coEff(cat,r);
+  if(cat==="special"){ TR.sp={r,picked:[],opts:spOpts(p,[]),count:Math.min(count,coPool(p,"special").length)}; renderTrain(p); return; }
+  const keys=shuffle(coPool(p,cat)).slice(0,count), bonus=Math.random()<CO.bonus[r];
+  const gains=coApply(p,keys,bonus?inc*CO.bonusX:inc);
+  TR.log.push({cat,r}); TR.last={cat,r,bonus,gains,keys}; renderSim();
+}
+function spOpts(p,picked){const rest=shuffle(coPool(p,"special").filter(k=>!picked.includes(k)));return rest.slice(0,2)}
+function spPick(k){
+  const p=simP(), sp=TR.sp; if(!p||!sp) return;
+  sp.picked.push(k);
+  if(sp.picked.length>=sp.count){
+    const {inc}=coEff("special",sp.r), bonus=Math.random()<CO.bonus[sp.r];
+    const gains=coApply(p,sp.picked,bonus?inc*CO.bonusX:inc);
+    TR.log.push({cat:"special",r:sp.r}); TR.last={cat:"special",r:sp.r,bonus,gains,keys:sp.picked}; TR.sp=null; renderSim(); return;
+  }
+  sp.opts=spOpts(p,sp.picked); renderTrain(p);
+}
+function renderTrain(p){
+  const box=$("#trainBox"), coin='<span class="coin-s"></span>', L=k=>ABBR[lang][k];
+  const disc=`<label>${lang==="es"?"Descuento":"Discount"} <select id="trDisc">${CO.disc.map(d=>`<option value="${d}" ${d===TR.disc?"selected":""}>${d}%</option>`).join("")}</select></label>`;
+  let h=`<div class="tr-top"><h3>${lang==="es"?"Entrenadores":"Coaches"}</h3>${disc}</div>`;
+  if(!p){ box.innerHTML=h+`<p class="dev-hint" style="margin:0">${lang==="es"?"Elegí un jugador en el buscador para empezar a entrenar.":"Pick a player to start training."}</p>`; return; }
+  const cats=coCats(p);
+  if(!cats.length){ box.innerHTML=h+`<p class="dev-hint" style="margin:0">${t("dsLocked")}</p>`; return; }
+  if(TR.sp){
+    const sp=TR.sp;
+    h+=`<div class="sp-pick"><b style="font-family:var(--f-display);font-size:20px">SPECIAL COACH · ${coT(sp.r).toUpperCase()}</b>
+      <span>${lang==="es"?`Elegí ${sp.count} estadísticas para mejorar (+${coEff("special",sp.r).inc})`:`Choose ${sp.count} stats to upgrade (+${coEff("special",sp.r).inc})`} · ${sp.picked.length+1}/${sp.count}</span>
+      <div class="opts">${sp.opts.map((k,i)=>`${i?`<span class="muted">${lang==="es"?"o":"or"}</span>`:""}<button type="button" data-sp="${k}"><b>${L(k)}</b><span>${fx(curOf(p,k))}</span></button>`).join("")}</div>
+      ${sp.picked.length?`<div class="picked">${sp.picked.map(k=>`<span>${L(k)}</span>`).join("")}</div>`:""}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="btn" type="button" data-tr="recover">${icon("i-reset")}${lang==="es"?"Vender y recomprar":"Sell & rebuy"} · ${CO.recover} ${coin}</button><button class="btn ghost" type="button" data-tr="spcancel">${t("clear")}</button></div>
+      <p class="dev-hint" style="margin:0">${lang==="es"?"Vender el jugador y recomprarlo en Recuperar cambia las estadísticas que ofrece el Special Coach.":"Selling and rebuying the player changes the stats the Special Coach offers."}</p></div>`;
+  } else {
+    const out=leftPts()<=1e-9;
+    for(const cat of cats){
+      h+=`<div class="tr-cat"><div class="tr-cat-h"><b>${coT(cat)}</b><span>${cat==="special"?(lang==="es"?"Todas las estadísticas":"All stats"):coPool(p,cat).map(L).join(" · ")}</span></div><div class="tr-cards">`;
+      for(const r of CO.rar){
+        const {count,inc}=coEff(cat,r), n=coPool(p,cat).length;
+        const what=cat==="special"?(lang==="es"?`${count} a elección`:`${count} of your choice`):count>=n?(lang==="es"?`Las ${n}`:`All ${n}`):(lang==="es"?`${count} al azar`:`${count} random`);
+        h+=`<button class="coach ${r}" type="button" data-coach="${cat}|${r}" ${out?"disabled":""}><span class="cr">${coT(r)}</span><span class="ce"><b>+${inc}</b>${what}<br>${Math.round(CO.bonus[r]*100)}% bonus</span><span class="cp">${lang==="es"?"USAR":"USE"} ${coPrice(cat,r)} ${coin}</span></button>`;
+      }
+      h+=`</div></div>`;
+    }
+  }
+  if(TR.last){
+    const g=Object.entries(TR.last.gains);
+    h+=`<div class="tr-gain ${TR.last.bonus?"bonus":""}"><h4>${TR.last.bonus?"⚡ BONUS DEVELOPMENT! · ":""}${lang==="es"?"Estadísticas mejoradas":"Upgraded stats"}</h4><div class="gl">${g.length?g.map(([k,v])=>`<span>${L(k)} <em>+${fx(v)}</em></span>`).join(""):`<span>${lang==="es"?"No quedan puntos para mejorar":"No points left"}</span>`}</div></div>`;
+  } else h+=`<p class="dev-hint">${t("coachHint")}</p>`;
+  // resumen de costos
+  const m=new Map(); TR.log.forEach(x=>{const k=x.cat+"|"+x.r;m.set(k,(m.get(k)||0)+1)});
+  const rows=[...m.entries()].map(([k,c])=>{const [cat,r]=k.split("|");return {cat,r,c,u:coPrice(cat,r)}});
+  const total=rows.reduce((a,x)=>a+x.c*x.u,0)+TR.rec*CO.recover;
+  h+=`<div class="tr-sum"><h4>${lang==="es"?"Costo total":"Total cost"}</h4>${rows.length||TR.rec?`<table><thead><tr><th>${lang==="es"?"Entrenador":"Coach"}</th><th class="r">${lang==="es"?"Cant.":"Qty"}</th><th class="r">${lang==="es"?"Precio":"Price"}</th><th class="r">Total</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${coT(x.cat)} ${coT(x.r).toLowerCase()}</td><td class="r">${x.c}</td><td class="r">${x.u}</td><td class="r">${(x.c*x.u).toLocaleString(lang)}</td></tr>`).join("")}${TR.rec?`<tr><td>${lang==="es"?"Vender y recomprar":"Sell & rebuy"}</td><td class="r">${TR.rec}</td><td class="r">${CO.recover}</td><td class="r">${(TR.rec*CO.recover).toLocaleString(lang)}</td></tr>`:""}</tbody><tfoot><tr><td colspan="3">Total</td><td class="r">${total.toLocaleString(lang)} ${coin}</td></tr></tfoot></table>`:`<p class="dev-hint" style="margin:0">${lang==="es"?"Todavía no usaste ningún entrenador.":"No coaches used yet."}</p>`}</div>`;
+  box.innerHTML=h;
+}
+$("#trainBox").addEventListener("click",e=>{
+  const c=e.target.closest("[data-coach]"); if(c){const [cat,r]=c.dataset.coach.split("|");useCoach(cat,r);return}
+  const sp=e.target.closest("[data-sp]"); if(sp){spPick(sp.dataset.sp);return}
+  const a=e.target.closest("[data-tr]"); if(!a) return;
+  if(a.dataset.tr==="recover"&&TR.sp){TR.rec++;TR.sp.opts=spOpts(simP(),TR.sp.picked);renderTrain(simP())}
+  if(a.dataset.tr==="spcancel"){TR.sp=null;renderTrain(simP())}
+});
+$("#trainBox").addEventListener("change",e=>{if(e.target.id==="trDisc"){TR.disc=+e.target.value;store.set("trDisc",TR.disc);renderTrain(simP())}});
+
+/* ============ EVENTOS (datos de hung1001) ============ */
+let EVD=null; const EVS={tab:"torneos",st:""};
+async function loadEventos(){ if(EVD) return EVD; try{EVD=await (await fetch("eventos.json")).json()}catch(e){EVD={pases:[],torneos:[],drafts:[],classic:[]}} return EVD }
+const FMT={streak:["Racha de victorias","Win streak","#ea580c"],knockout:["Eliminación directa","Knockout","#dc2626"],points:["Por puntos","Points","#9333ea"],group:["Torneo mundial","World tournament","#0d9488"],wins:["Desafío","Challenge","#16a34a"],draft:["Draft","Draft","#7c3aed"]};
+const evName=x=>{let n=typeof x.n==="string"?x.n:(x.n&&(x.n[lang]||x.n.es||x.n.en))||"";
+  if(/^de\s/.test(n)) n=n.slice(3);                       // hung guarda "de noviembre", "de otoño"…
+  return n.charAt(0).toUpperCase()+n.slice(1)};
+const evTn=x=>x.tn?(x.tn[lang]||x.tn.es||x.tn.en):"";
+function evSpan(x,list){ // inicio y fin en ms (los pases sin fin terminan cuando empieza el siguiente)
+  const a=Date.parse(x.ini.length<=10?x.ini+"T12:00:00Z":x.ini);
+  let b=x.fin?Date.parse(x.fin.length<=10?x.fin+"T12:00:00Z":x.fin):null;
+  if(b==null&&list){const nx=list.map(y=>Date.parse(y.ini+"T12:00:00Z")).filter(v=>v>a).sort((u,v)=>u-v)[0]; b=nx??null}
+  return [a,b];
+}
+function evStat(x,list){const [a,b]=evSpan(x,list),n=Date.now();return n<a?"next":b!=null&&n>=b?"done":"on"}
+const evLeft=ms=>{const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return d?`${d}d ${h}h`:h?`${h}h ${m}m`:`${m}m`};
+const dfS=()=>new Intl.DateTimeFormat(lang,{day:"2-digit",month:"2-digit",year:"2-digit"});
+const ST_TXT={on:["En curso","Live"],next:["Próximo","Upcoming"],done:["Terminado","Ended"]};
+const stT=k=>ST_TXT[k][lang==="es"?0:1];
+function evList(){const d=EVD||{};return EVS.tab==="pases"?d.pases||[]:EVS.tab==="drafts"?d.drafts||[]:EVS.tab==="classic"?d.classic||[]:d.torneos||[]}
+function renderEventos(){
+  if(!EVD){loadEventos().then(renderEventos);$("#evGrid").innerHTML=`<div class="empty panel" style="grid-column:1/-1"><h3>${t("loading")}</h3></div>`;return}
+  const tabs=[["pases","i-snow",lang==="es"?"Pases":"Season passes"],["torneos","i-trophy",lang==="es"?"Torneos":"Tournaments"],["drafts","i-cards","Draft"],["classic","i-clock","Classic"]];
+  $("#evTabs").innerHTML=tabs.map(([k,ic,l])=>`<button type="button" role="tab" data-evtab="${k}" aria-selected="${EVS.tab===k}">${icon(ic)}${l}</button>`).join("");
+  const all=evList(), byS=k=>all.filter(x=>!k||evStat(x,all)===k);
+  $("#evStatus").innerHTML=[["",lang==="es"?"Todos":"All","var(--muted)"],["on",stT("on"),"var(--good)"],["next",stT("next"),"#0ea5e9"],["done",stT("done"),"var(--muted)"]]
+    .map(([k,l,c])=>`<button type="button" data-evst="${k}" aria-pressed="${EVS.st===k}"><span class="sdot" style="background:${c}"></span>${l}<span class="c">${byS(k).length}</span></button>`).join("");
+  const sorted=[...all].sort((a,b)=>evSpan(b,all)[0]-evSpan(a,all)[0]);
+  const list=sorted.filter(x=>!EVS.st||evStat(x,all)===EVS.st);
+  $("#evCount").textContent=`${list.length} ${lang==="es"?"eventos":"events"}`;
+  // destacados: el que está en curso y el siguiente
+  let feat=[];
+  if(!EVS.st&&EVS.tab!=="pases"){const on=sorted.filter(x=>evStat(x,all)==="on").slice(-1), nx=sorted.filter(x=>evStat(x,all)==="next").slice(-1); feat=[...on,...nx]}
+  $("#evFeat").innerHTML=feat.map(x=>evFeat(x,all)).join("");
+  $("#evGrid").innerHTML=list.filter(x=>!feat.includes(x)).map(x=>EVS.tab==="pases"?passCard(x,all):evCard(x,all)).join("")||`<div class="empty panel" style="grid-column:1/-1"><h3>${t("emptyT")}</h3></div>`;
+  $("#evNote").textContent=EVD.actualizado?`${lang==="es"?"Datos de dls-hung1001.io.vn · actualizado":"Data from dls-hung1001.io.vn · updated"} ${new Intl.DateTimeFormat(lang,{dateStyle:"medium",timeStyle:"short"}).format(new Date(EVD.actualizado))}`:"";
+}
+function evTeamLine(x){
+  if(x.draft) return `${icon("i-cards")}Draft`;
+  if(x.equipos&&x.equipos.length) return `${icon("i-users")}<span class="teams">${x.equipos.slice(0,7).map(e=>e.logo?`<img src="${e.logo}" alt="${esc(e.n)}" title="${esc(e.n)}" loading="lazy">`:esc(e.n)).join("")}</span>`;
+  if(x.azar) return `${icon("i-users")}${lang==="es"?"Equipo al azar":"Random team"}`;
+  return x.propio?`${icon("i-users")}${lang==="es"?"Tu equipo":"Your team"}`:"";
+}
+const evCost=x=>x.costo&&x.costo.length?`<span class="cost"><span class="coin-s"></span>${x.costo.length>1?Math.min(...x.costo)+"–"+Math.max(...x.costo):x.costo[0]}</span>`:"";
+function evCard(x,all){
+  const st=evStat(x,all),[a,b]=evSpan(x,all),f=FMT[x.formato]||null,df=dfS();
+  const when=st==="next"?`<span class="ln t">${icon("i-clock")}${lang==="es"?"Empieza en":"Starts in"} ${evLeft(a-Date.now())}</span>`:st==="on"&&b?`<span class="ln t">${icon("i-clock")}${lang==="es"?"Termina en":"Ends in"} ${evLeft(b-Date.now())}</span>`:"";
+  return `<button class="evc" type="button" data-ev="${EVS.tab}|${x.id}"><div class="art">${x.logo?`<img src="${x.logo}" alt="" loading="lazy">`:""}${evCost(x)}<span class="badge ${st}">${stT(st)}</span>${x.xp?`<span class="xp">${x.xp}x XP</span>`:""}</div>
+    <div class="bd">${f?`<span class="fmt" style="background:${f[2]}">${f[lang==="es"?0:1]}</span>`:""}<h4>${esc(evName(x))}</h4><span class="ln">${df.format(a)}${b?" – "+df.format(b):""}</span>${when}${x.jugadores?`<span class="ln">${icon("i-users")}${x.jugadores.map(j=>esc(j.name)).join(", ")}</span>`:`<span class="ln">${evTeamLine(x)}</span>`}${evTn(x)?`<span class="tn">${icon("i-trophy")} ${esc(evTn(x))}</span>`:""}</div></button>`;
+}
+function passCard(x,all){
+  const st=evStat(x,all),[a,b]=evSpan(x,all),df=dfS();
+  return `<button class="evc passc" type="button" data-ev="pases|${x.id}"><div class="art" style="background:linear-gradient(180deg,${x.c1||"#1b2b4f"},${x.c2||"#0d1730"})">${x.logo?`<img src="${x.logo}" alt="" loading="lazy">`:""}<span class="badge ${st}">${stT(st)}</span></div>
+    <div class="bd"><h4>${esc(evName(x))}</h4><span class="ln">${df.format(a)}${b?" – "+df.format(b):""}</span>${st==="on"&&b?`<span class="ln t">${icon("i-clock")}${lang==="es"?"Termina en":"Ends in"} ${evLeft(b-Date.now())}</span>`:st==="next"?`<span class="ln t">${icon("i-clock")}${lang==="es"?"Empieza en":"Starts in"} ${evLeft(a-Date.now())}</span>`:""}<span class="ln">${x.niveles||"?"} ${lang==="es"?"niveles":"tiers"} · ${x.premios||"?"} ${lang==="es"?"premios":"rewards"}</span></div></button>`;
+}
+function evFeat(x,all){
+  const st=evStat(x,all),[a,b]=evSpan(x,all),n=Date.now(),df=dfS(),f=FMT[x.formato];
+  const left=st==="on"?b-n:a-n, d=Math.floor(left/864e5),h=Math.floor(left%864e5/36e5),m=Math.floor(left%36e5/6e4);
+  const pct=st==="on"&&b?Math.round((n-a)/(b-a)*100):0;
+  return `<button class="evf ${st==="next"?"next":""}" type="button" data-ev="${EVS.tab}|${x.id}">${x.logo?`<img src="${x.logo}" alt="">`:"<span></span>"}<div>
+    <span class="st">${st==="on"?(lang==="es"?"EN CURSO":"LIVE"):(lang==="es"?"SIGUIENTE":"NEXT")}</span><h3>${esc(evName(x))}</h3>
+    <p>${df.format(a)}${b?" – "+df.format(b):""}${f?` · ${f[lang==="es"?0:1]}`:""}${x.xp?` · ${x.xp}x XP`:""}</p>${evTn(x)?`<p>${icon("i-trophy")} ${esc(evTn(x))}</p>`:""}
+    <p>${st==="on"?(lang==="es"?"Termina en":"Ends in"):(lang==="es"?"Empieza en":"Starts in")}</p>
+    <div class="cd"><span><b>${d}</b>${lang==="es"?"días":"days"}</span><span><b>${h}</b>${lang==="es"?"horas":"hours"}</span><span><b>${m}</b>min</span></div>
+    ${st==="on"?`<div class="bar"><i style="width:${pct}%"></i></div>`:""}</div></button>`;
+}
+const RW={Coins:["monedas","coins"],Gems:["gemas","gems"],FitnessCoaches:["Entrenador físico","Fitness coach"],TechnicalCoaches:["Entrenador técnico","Technical coach"],GKCoaches:["Entrenador de arqueros","GK coach"],SpecialCoaches:["Special coach","Special coach"],Agents:["Agente","Agent"],Scouts:["Ojeador","Scout"],Physios:["Fisio","Physio"],FormBoosts:["Impulso de forma","Form boost"],DreamPointBoost:["Impulso de DP","DP boost"],DreamStarAgents:["Agente Dream Star","Dream Star agent"]};
+function rwTxt(o){
+  return Object.entries(o||{}).map(([k,v])=>{const n=RW[k]?RW[k][lang==="es"?0:1]:k;
+    if(Array.isArray(v)) return v.map((c,i)=>c?`${c>1?c+"× ":""}${n} ${coT(CO.rar[i]).toLowerCase()}`:"").filter(Boolean).join(", ");
+    return typeof v==="number"?`${v.toLocaleString(lang)} ${n}`:`${n}`}).join(" + ");
+}
+function plMini(id,extra){const p=byId(id);return p?`<button type="button" data-pl="${p.id}">${dcard(p)}<small>${esc(p.name)}${extra?` · ${extra}`:""}</small></button>`:""}
+function openEv(tab,id){
+  const all=(EVD||{})[tab]||[], x=all.find(y=>String(y.id)===String(id)); if(!x) return;
+  const [a,b]=evSpan(x,all), df=new Intl.DateTimeFormat(lang,{dateStyle:"medium",timeStyle:"short"}), f=FMT[x.formato];
+  let h=`<div class="ev-det">${x.logo?`<div style="text-align:center"><img src="${x.logo}" alt="" style="max-height:120px;max-width:70%"></div>`:""}
+    <div class="kv"><div><span>${lang==="es"?"Inicio":"Start"}</span>${df.format(a)}</div>${b?`<div><span>${lang==="es"?"Fin":"End"}</span>${df.format(b)}</div>`:""}<div><span>${lang==="es"?"Estado":"Status"}</span>${stT(evStat(x,all))}</div>
+    ${f?`<div><span>${lang==="es"?"Formato":"Format"}</span>${f[lang==="es"?0:1]}</div>`:""}${x.costo&&x.costo.length?`<div><span>${lang==="es"?"Inscripción":"Entry"}</span>${x.costo.join(" / ")} <span class="coin-s" style="display:inline-block"></span></div>`:""}${x.compra?`<div><span>${lang==="es"?"Entrada":"Entry"}</span>${lang==="es"?"Compra en la tienda":"In-app purchase"}</div>`:""}
+    ${x.xp?`<div><span>XP</span>${x.xp}x</div>`:""}${x.niveles&&typeof x.niveles==="number"?`<div><span>${lang==="es"?"Niveles":"Tiers"}</span>${x.niveles}</div>`:""}${evTn(x)?`<div><span>${lang==="es"?"Premio":"Trophy"}</span>${esc(evTn(x))}</div>`:""}
+    ${x.reglas&&x.reglas.MinTeamRating?`<div><span>${lang==="es"?"Media mínima":"Min. rating"}</span>${x.reglas.MinTeamRating}</div>`:""}</div>`;
+  if(x.equipos&&x.equipos.length) h+=`<h4>${lang==="es"?"Equipos":"Teams"}</h4><div class="kv">${x.equipos.map(e=>`<div style="display:flex;align-items:center;gap:8px">${e.logo?`<img src="${e.logo}" alt="" style="width:24px;height:24px;object-fit:contain">`:""}${esc(e.n)}</div>`).join("")}</div>`;
+  if(x.draft){const d=x.draft;
+    h+=`<h4>Draft</h4><div class="kv">${d.captain?`<div><span>${lang==="es"?"Capitán":"Captain"}</span>${d.captain.join("–")}</div>`:""}${d.player?`<div><span>${lang==="es"?"Jugadores":"Players"}</span>${d.player.join("–")}</div>`:""}${d.bench?`<div><span>${lang==="es"?"Suplentes":"Bench"}</span>${d.bench.join("–")}</div>`:""}${d.formations?`<div><span>${lang==="es"?"Formaciones":"Formations"}</span>${d.formations.map(f=>f.split("").join("-")).join(", ")}</div>`:""}</div>`;
+    if(d.stars&&d.stars.length) h+=`<h4>${lang==="es"?"Estrellas del draft":"Draft stars"}</h4><div class="pl">${d.stars.map(s=>plMini(s.id,s.boost?"+"+s.boost:"")).join("")}</div>`;
+  }
+  if(x.jugadores&&x.jugadores.length) h+=`<h4>${lang==="es"?"Jugadores Classic":"Classic players"}</h4><div class="pl">${x.jugadores.map(j=>plMini(j.id)||`<div>${esc(j.name)} · ${j.rating}</div>`).join("")}</div>`;
+  if(x.premios&&Array.isArray(x.premios)&&x.premios.length){
+    const med=["Bronze","Silver","Gold"], mn={Bronze:["Bronce","Bronze"],Silver:["Plata","Silver"],Gold:["Oro","Gold"]};
+    h+=`<h4>${lang==="es"?"Premios":"Rewards"}</h4><div class="rw">${x.premios.map((r,i)=>`<div><b>${x.pasos&&med[i]?`${mn[med[i]][lang==="es"?0:1]}${x.pasos[med[i]]!=null?` (${x.pasos[med[i]]})`:""}`:`#${i+1}`}</b>${esc(rwTxt(r.Reward))}${r.SecondaryReward?` + ${esc(rwTxt(r.SecondaryReward))}`:""}</div>`).join("")}</div>`;
+  }
+  if(x.partido) h+=`<h4>${lang==="es"?"Por partido":"Per match"}</h4><div class="kv">${Object.entries({WinGame:["Victoria","Win"],DrawGame:["Empate","Draw"],LoseGame:["Derrota","Loss"],Goals:["Gol","Goal"],CleanSheet:["Valla invicta","Clean sheet"]}).filter(([k])=>x.partido[k]!=null).map(([k,l])=>`<div><span>${l[lang==="es"?0:1]}</span>${x.partido[k]} <span class="coin-s" style="display:inline-block"></span></div>`).join("")}</div>`;
+  if(x.niveles&&Array.isArray(x.niveles)&&x.niveles.length) h+=`<h4>${lang==="es"?"Niveles":"Tiers"}</h4><div class="rw">${x.niveles.map(n=>`<div><b>${n.points.toLocaleString(lang)}</b>${esc(n.reward)}</div>`).join("")}</div>`;
+  if(x.puntos&&x.puntos.length) h+=`<h4>${lang==="es"?"Puntos por partido":"Points per match"}</h4><div class="kv">${x.puntos.map(q=>`<div><span>${esc(q.action)}</span>${Object.entries(q.values).map(([m,v])=>`${esc(m)} ${v}`).join(" · ")}</div>`).join("")}</div>`;
+  openDlg(esc(evName(x)),h+`</div>`,true);
+}
+$("#evTabs").addEventListener("click",e=>{const b=e.target.closest("[data-evtab]");if(b){EVS.tab=b.dataset.evtab;EVS.st="";renderEventos()}});
+$("#evStatus").addEventListener("click",e=>{const b=e.target.closest("[data-evst]");if(b){EVS.st=b.dataset.evst;renderEventos()}});
+$("#viewEvents").addEventListener("click",e=>{const b=e.target.closest("[data-ev]");if(b){const [tab,id]=b.dataset.ev.split("|");openEv(tab,id)}});
+document.addEventListener("click",e=>{const b=e.target.closest(".ev-det [data-pl]");if(b){const d=b.closest("dialog");if(d)d.close();openPlayer(b.dataset.pl)}});
 
 /* ============ MI EQUIPO ============ */
 const FORMS={
@@ -1670,9 +1967,11 @@ function readTeamUrl(){try{const q=new URLSearchParams(location.search).get("eq"
 
 /* Vistas (hash) */
 function showView(){
-  const v=location.hash==="#jugadores"?"jugadores":location.hash==="#equipo"?"equipo":"simulador";
-  $("#viewSim").hidden=v!=="simulador"; $("#viewPlayers").hidden=v!=="jugadores"; $("#viewTeam").hidden=v!=="equipo";
+  const h=location.hash, v=h==="#jugadores"?"jugadores":h==="#equipo"?"equipo":h==="#eventos"?"eventos":h==="#entrenamiento"?"entrenamiento":"simulador";
+  const train=v==="entrenamiento"; if(S.mode!==(train?"train":"manual")){S.mode=train?"train":"manual"; try{renderSim()}catch(e){}}
+  $("#viewSim").hidden=v!=="simulador"&&!train; $("#viewPlayers").hidden=v!=="jugadores"; $("#viewTeam").hidden=v!=="equipo"; $("#viewEvents").hidden=v!=="eventos";
   if(v==="equipo") renderTeam();
+  if(v==="eventos") renderEventos();
   document.querySelectorAll(".vtab").forEach(a=>a.setAttribute("aria-selected",a.dataset.view===v));
   document.querySelectorAll("#drawer [data-nav]").forEach(b=>b.classList.toggle("active",(b.dataset.nav==="sim"&&v==="simulador")||(b.dataset.nav==="players"&&v==="jugadores")));
   $("#tray").classList.toggle("off",v!=="jugadores"); renderTray();

@@ -43,6 +43,7 @@ jobs:
         run: |
           python tools/bajar_hung.py
           python tools/desde_hung.py
+          python tools/bajar_eventos.py
 
       - name: Guardar los cambios
         run: |
