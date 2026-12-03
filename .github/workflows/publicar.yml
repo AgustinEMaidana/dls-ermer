@@ -53,6 +53,9 @@ jobs:
           git commit -m "Actualizar datos del juego" || echo "sin cambios"
           git push
 
+      - name: Fotos en tamaño completo para las cartas grandes (no se guardan en el repo, se copian al publicar)
+        run: rm -rf site/fotos/hd && cp -r datos/fotos site/fotos/hd
+
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
