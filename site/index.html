@@ -117,6 +117,11 @@ kbd{font-family:var(--f-mono);font-size:11px;padding:1px 6px;border-radius:5px;b
 .qbar .control{min-height:50px;border-radius:14px}
 .qbar .control input{font-size:16px}
 .sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pager{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin:22px 0 8px}
+.pager button{min-width:42px;height:42px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:600 15px/1 var(--f-display,inherit);cursor:pointer;font-variant-numeric:tabular-nums}
+.pager button:hover{border-color:var(--accent)}
+.pager button[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.pager .gap{color:var(--muted);padding:0 2px}
 .combo-list li .n{margin-left:auto;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
 .flag{font-size:16px;line-height:1;width:20px;text-align:center;flex:none;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:3px}
@@ -732,7 +737,7 @@ footer p{margin:0;color:var(--muted);font-size:12.5px;max-width:60ch}
     <div class="status-tabs" id="statusTabs" role="group" aria-label="Estado"></div>
     <div class="chips" id="chips"></div>
     <div class="grid" id="grid"></div>
-    <div class="more" id="moreWrap" hidden><button class="btn" type="button" id="btnMore"></button></div>
+    <nav class="pager" id="pager" aria-label="Páginas" hidden></nav>
   </main>
 </div>
 
@@ -847,7 +852,7 @@ const DEFAULTS = {q:"",pos:"",type:"",country:"",club:"",foot:"",ovr:[0,100],h:[
 let F = structuredClone(DEFAULTS);
 let favs = new Set(store.get("favs",[]));
 let cmp = [];
-let shown = CONFIG.pageSize;
+let page = 1;
 
 const POS_GROUPS = {GK:["GK"],DF:["CB","LB","RB","LWB","RWB"],MF:["DM","CM","AM","LM","RM"],FW:["LW","RW","SS","CF"]};
 const POS_NAMES = {es:{GK:"Portero",CB:"Defensa central",LB:"Lateral izquierdo",RB:"Lateral derecho",DM:"Mediocentro defensivo",CM:"Mediocentro",AM:"Mediapunta",LM:"Volante izquierdo",RM:"Volante derecho",LW:"Extremo izquierdo",RW:"Extremo derecho",SS:"Segundo delantero",CF:"Delantero centro",LWB:"Carrilero izquierdo",RWB:"Carrilero derecho"},
@@ -1010,10 +1015,10 @@ function render(){
   const grid=$("#grid");
   if(!list.length){
     grid.innerHTML=`<div class="empty panel" style="grid-column:1/-1">${icon("i-search")}<h3>${t("emptyT")}</h3><p>${t("emptyP")}</p><button class="btn primary" type="button" data-act="reset">${icon("i-reset")}${t("reset")}</button></div>`;
-  } else grid.innerHTML=list.slice(0,shown).map(card).join("");
-  const rest=list.length-shown;
-  $("#moreWrap").hidden=rest<=0;
-  $("#btnMore").textContent=t("showMore",{n:Math.min(rest,CONFIG.pageSize)});
+  }
+  const pages=Math.max(1,Math.ceil(list.length/CONFIG.pageSize)); page=Math.min(Math.max(1,page),pages);
+  if(list.length) grid.innerHTML=list.slice((page-1)*CONFIG.pageSize,page*CONFIG.pageSize).map(card).join("");
+  renderPager(pages);
   renderTray();
   syncUrl();
 }
@@ -1092,7 +1097,7 @@ function syncControls(){
   $("#fFav").checked=F.fav; $("#fHid").checked=F.hid;
   renderVersionCard(); renderSortMenu();
 }
-function update(patch){Object.assign(F,patch);shown=CONFIG.pageSize;render()}
+function update(patch){Object.assign(F,patch);page=1;render()}
 
 /* Dual range */
 function paintDual(wrap,a,b,out,unit){
@@ -1287,7 +1292,7 @@ function readUrl(){
     if(p.has("status")){const s=p.get("status");F.status=["ingame","market","nomarket","removed"].includes(s)?s:""} if(p.has("sort")&&SORTS[p.get("sort")])F.sort=p.get("sort"); if(p.has("v")&&VERSIONS.some(x=>x.id===p.get("v")))F.ver=p.get("v");
   }catch(e){}
 }
-function resetAll(){F={...structuredClone(DEFAULTS),ver:F.ver,sort:F.sort};shown=CONFIG.pageSize;syncControls();render()}
+function resetAll(){F={...structuredClone(DEFAULTS),ver:F.ver,sort:F.sort};page=1;syncControls();render()}
 
 /* Grid events */
 $("#grid").addEventListener("click",e=>{
@@ -1310,7 +1315,16 @@ $("#statusTabs").addEventListener("click",e=>{const b=e.target.closest("[data-st
 $("#chips").addEventListener("click",e=>{const b=e.target.closest("[data-chip]");if(!b)return;const k=b.dataset.chip;update({[k]:structuredClone(DEFAULTS[k])});syncControls()});
 $("#traySlots").addEventListener("click",e=>{const b=e.target.closest("[data-uncmp]");if(b)toggleCmp(b.dataset.uncmp)});
 $("#btnCompare").onclick=openCompare;
-$("#btnMore").onclick=()=>{shown+=CONFIG.pageSize;render()};
+function renderPager(pages){
+  const el=$("#pager"); el.hidden=pages<2; if(pages<2){el.innerHTML="";return}
+  const w=innerWidth<480?1:2, set=new Set([1,pages]);
+  for(let i=page-w;i<=page+w;i++) if(i>=1&&i<=pages) set.add(i);
+  const nums=[...set].sort((a,b)=>a-b); let out="", prev=0;
+  for(const n of nums){ if(n-prev>1) out+=`<span class="gap">…</span>`; out+=`<button type="button" data-page="${n}" ${n===page?'aria-current="page"':""}>${n}</button>`; prev=n }
+  el.innerHTML=out;
+}
+$("#pager").addEventListener("click",e=>{const b=e.target.closest("[data-page]"); if(!b||+b.dataset.page===page) return;
+  page=+b.dataset.page; render(); const top=$("#comboQ").getBoundingClientRect().top+scrollY-80; scrollTo({top,behavior:"smooth"})});
 $("#btnReset").onclick=resetAll; $("#btnReset2").onclick=resetAll;
 $("#btnShare").onclick=()=>{const qs=filtersToParams().toString();let base;try{base=location.origin&&location.origin!=="null"?location.origin+location.pathname:location.href.split("?")[0]}catch(e){base=""}copyText(base+(qs?"?"+qs:""))};
 $("#ribbon").addEventListener("click",e=>{const b=e.target.closest("[data-ev]");if(b)openEvent(+b.dataset.ev)});
