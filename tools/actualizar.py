@@ -228,6 +228,22 @@ def fuente(text):
     log(f'fuente del juego: {len(order)} letras')
 
 # ---------------------------------------------------------------- principal
+def historial(rows, nombre):
+    """Guarda los atributos de las cartas base de esta versión en datos/versiones/ y arma site/historial.json
+    con todas las versiones (para ver cómo cambió cada jugador). Las cartas especiales no cambian entre versiones."""
+    vdir = os.path.join(DATOS, 'versiones'); os.makedirs(vdir, exist_ok=True)
+    slug = re.sub(r'[^a-z0-9]+', '-', nombre.lower()).strip('-') or time.strftime('%Y-%m-%d')
+    actual = {str(r[0]): [r[5], r[14]] for r in rows if r[1] is None and not str(r[10]).startswith('1900')}
+    json.dump({'nombre': nombre, 'fecha': time.strftime('%Y-%m-%d'), 'cartas': actual},
+              open(os.path.join(vdir, slug + '.json'), 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
+    versiones = sorted((json.load(open(f, encoding='utf-8')) for f in glob.glob(os.path.join(vdir, '*.json'))), key=lambda v: v['fecha'])
+    if len(versiones) > 12: versiones = versiones[-12:]
+    ids = sorted({i for v in versiones for i in v['cartas']}, key=int)
+    data = {i: [v['cartas'].get(i) for v in versiones] for i in ids if sum(1 for v in versiones if i in v['cartas']) >= 1}
+    json.dump({'versiones': [v['nombre'] for v in versiones], 'cartas': data},
+              open(os.path.join(SITE, 'historial.json'), 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii=False)
+    log(f'historial: {len(versiones)} versiones')
+
 def guardar_jugadores(rows):
     with open(os.path.join(SITE, 'players.json'), 'w', encoding='utf-8') as f:
         f.write('[\n' + ',\n'.join(json.dumps(r, ensure_ascii=False, separators=(',', ':')) for r in rows) + '\n]\n')
@@ -236,9 +252,11 @@ def main():
     files = entradas()
     if not files: log('subir/ está vacía: no hay nada para actualizar'); return
     log('archivos recibidos:', ', '.join(sorted(files)))
+    nombre = files['version.txt'].decode('utf-8', 'ignore').strip().splitlines()[0][:60] if 'version.txt' in files else time.strftime('Actualización %d/%m/%Y')
+    nuevos = False
     if 'game.pak' in files and 'text.pak' in files:
         game, text = read_pak(files['game.pak']), read_pak(files['text.pak'])
-        rows = jugadores(game, text)
+        rows = jugadores(game, text); nuevos = True
         try: fuente(text)
         except Exception as e: log('no se pudo rehacer la fuente (se deja la anterior):', e)
     else:
@@ -249,10 +267,10 @@ def main():
     if 'fe.pak' in files: marcos_y_banderas(read_pak(files['fe.pak']))
     fotos(rows, files)
     guardar_jugadores(rows)
-    if 'version.txt' in files:
-        v = files['version.txt'].decode('utf-8', 'ignore').strip().splitlines()[0][:60]
-        json.dump({'nombre': v}, open(os.path.join(SITE, 'version.json'), 'w', encoding='utf-8'), ensure_ascii=False)
-        log('versión:', v)
+    if nuevos:
+        historial(rows, nombre)
+        json.dump({'nombre': nombre}, open(os.path.join(SITE, 'version.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+        log('versión:', nombre)
     for path in glob.glob(os.path.join(SUBIR, '*')):
         if not os.path.basename(path).lower().startswith('readme'): os.remove(path)
     log('listo')

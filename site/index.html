@@ -301,7 +301,9 @@ footer p{margin:0;color:var(--muted);font-size:12.5px;max-width:60ch}
 .note time{font-size:12px;color:var(--muted)}
 /* Tabs de vistas */
 .views{display:flex;gap:6px;padding-block:6px 2px}
-.views{border-bottom:1.5px solid var(--line);gap:4px!important}
+.views{border-bottom:1.5px solid var(--line);gap:4px!important;overflow-x:auto;scrollbar-width:none}
+.views .vtab{flex:none;white-space:nowrap}
+@media (max-width:560px){.views .vtab{padding:0 10px;font-size:14px;gap:6px}}
 .vtab{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 16px;text-decoration:none;color:var(--muted);font-weight:600;font-size:16px;border-bottom:3px solid transparent;margin-bottom:-1.5px}
 .vtab:hover{color:var(--fg)}
 .vtab[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--pitch)}
@@ -456,6 +458,53 @@ footer p{margin:0;color:var(--muted);font-size:12.5px;max-width:60ch}
 .mini-up{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);padding:0}
 .mini-up svg{width:15px;height:15px}
 .mini-up:hover{border-color:var(--accent);color:var(--accent)}
+/* Progreso por versión */
+.prog{display:flex;gap:8px;align-items:flex-end;overflow-x:auto;padding:4px 0 2px}
+.prog .pv{flex:1 0 64px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.prog .pv i{display:block;width:100%;max-width:56px;border-radius:7px 7px 3px 3px;background:color-mix(in srgb,var(--accent) 30%,var(--surface-2))}
+.prog .pv.cur i{background:var(--accent)}
+.prog .pv b{font-family:var(--f-display);font-size:20px;line-height:1}
+.prog .pv span{font-size:11px;color:var(--muted);text-align:center;line-height:1.2}
+.prog .pv em{font-style:normal;font-size:11px;font-weight:700}
+.dlt-up{color:var(--good)} .dlt-dn{color:var(--bad)}
+.chg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.chg span{font-size:12.5px;padding:2px 8px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);font-weight:600}
+/* Mi equipo */
+.team{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;padding-block:14px 60px;align-items:start}
+@media (max-width:980px){.team{grid-template-columns:minmax(0,1fr)}}
+.team .panel{padding:16px}
+.team-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.team-bar input{flex:1 1 180px;height:42px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);padding:0 12px;font-family:var(--f-display);font-weight:700;font-size:20px}
+.team-bar select{height:42px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);padding:0 10px;font-weight:600}
+.pitch{position:relative;width:100%;max-width:640px;margin:0 auto;aspect-ratio:68/92;border-radius:14px;overflow:hidden;
+  background:repeating-linear-gradient(180deg,var(--pitch) 0 9.1%,var(--pitch2) 9.1% 18.2%);box-shadow:inset 0 0 0 3px rgba(255,255,255,.55)}
+.pitch::before{content:"";position:absolute;left:4%;right:4%;top:50%;border-top:2px solid rgba(255,255,255,.5)}
+.pitch::after{content:"";position:absolute;left:50%;top:50%;width:26%;aspect-ratio:1;border:2px solid rgba(255,255,255,.5);border-radius:50%;transform:translate(-50%,-50%)}
+.pitch .box{position:absolute;left:25%;right:25%;height:14%;border:2px solid rgba(255,255,255,.5)}
+.pitch .box.t{top:-2px;border-top:0}.pitch .box.b{bottom:-2px;border-bottom:0}
+.slot{position:absolute;width:17%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;padding:0;z-index:1}
+.slot .dc{width:100%}
+.slot .empty-s{width:78%;aspect-ratio:400/490;border-radius:12px;border:2px dashed rgba(255,255,255,.7);display:grid;place-items:center;color:#fff;font-family:var(--f-display);font-weight:800;font-size:clamp(12px,2.6vw,18px);background:rgba(0,0,0,.15)}
+.slot .lbl3{font-family:var(--f-display);font-weight:800;font-size:clamp(10px,1.8vw,13px);color:#fff;background:rgba(0,0,0,.45);padding:0 6px;border-radius:5px;white-space:nowrap;display:flex;align-items:center;gap:4px}
+.fit{width:7px;height:7px;border-radius:50%;display:inline-block}
+.fit.ok{background:#4ecb67}.fit.mid{background:#ffd23f}.fit.bad{background:#ff6b5a}
+.bench{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:14px}
+.bench .slot{position:relative;width:auto;transform:none}
+.bench .slot .empty-s{width:100%;border-color:var(--line);color:var(--muted);background:var(--surface-2)}
+.bench .slot .lbl3{background:var(--surface-2);color:var(--fg)}
+.tstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tstats div{padding:10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line)}
+.tstats dt{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.tstats dd{margin:0;font-family:var(--f-display);font-weight:800;font-size:30px;line-height:1.1}
+.tstats .big{grid-column:1/-1}
+.tstats .big dd{font-size:46px}
+.pick-list{display:flex;flex-direction:column;gap:4px;max-height:55vh;overflow:auto;margin-top:10px}
+.pick-list button{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--surface);text-align:left}
+.pick-list button:hover{border-color:var(--accent)}
+.pick-list .o{font-family:var(--f-display);font-weight:800;font-size:22px;width:34px;text-align:center}
+.pick-list .nm{flex:1;min-width:0}
+.pick-list .nm b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pick-list .nm span{font-size:12px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -532,6 +581,7 @@ footer p{margin:0;color:var(--muted);font-size:12.5px;max-width:60ch}
 <nav class="views wrap" role="tablist" aria-label="Secciones">
   <a class="vtab" href="#simulador" role="tab" data-view="simulador"><svg class="i"><use href="#i-bolt"/></svg><span data-i18n="navSim">Simulador de mejoras</span></a>
   <a class="vtab" href="#jugadores" role="tab" data-view="jugadores"><svg class="i"><use href="#i-users"/></svg><span data-i18n="navPlayers">Jugadores</span></a>
+  <a class="vtab" href="#equipo" role="tab" data-view="equipo"><svg class="i"><use href="#i-trophy"/></svg><span data-i18n="navTeam">Mi equipo</span></a>
 </nav>
 
 <section class="wrap sim" id="viewSim" aria-label="Simulador de mejoras">
@@ -561,6 +611,24 @@ footer p{margin:0;color:var(--muted);font-size:12.5px;max-width:60ch}
       <div class="spanel" id="simPanel"></div>
     </div>
     <div class="panel" id="simDev"></div>
+  </div>
+</section>
+
+<section class="wrap team" id="viewTeam" aria-label="Mi equipo" hidden>
+  <div class="panel">
+    <div class="team-bar">
+      <input id="teamName" type="text" maxlength="30" aria-label="Nombre del equipo">
+      <label class="sr" for="teamForm">Formación</label><select id="teamForm"></select>
+      <button class="btn" type="button" id="teamShare"><svg class="i"><use href="#i-link"/></svg><span data-i18n="share">Compartir</span></button>
+      <button class="btn ghost" type="button" id="teamClear"><svg class="i"><use href="#i-reset"/></svg><span data-i18n="teamClear">Vaciar</span></button>
+    </div>
+    <div class="pitch" id="pitch"></div>
+    <h3 style="margin:16px 0 0;font-family:var(--f-display);font-size:20px;text-transform:uppercase" data-i18n="bench">Suplentes</h3>
+    <div class="bench" id="bench"></div>
+  </div>
+  <div class="panel">
+    <dl class="tstats" id="teamStats"></dl>
+    <p class="dev-hint" data-i18n="teamHint">Tocá un lugar de la cancha para elegir un jugador. El punto verde indica que juega en su posición, el amarillo en una parecida y el rojo fuera de posición.</p>
   </div>
 </section>
 
@@ -702,7 +770,7 @@ const NOTES = [
 /* ============ I18N ============ */
 const I18N = {
   es:{menu:"Menú",brandSub:"Jugadores",online:"en línea",onlineDemo:"Contador de demostración: conectalo a tu servidor",community:"Comunidad",donate:"Apoyar el proyecto",about:"Acerca de y cómo usar",notes:"Notas de versión",theme:"Cambiar tema claro/oscuro",language:"Idioma",
-    navPlayers:"Jugadores",navFavs:"Mis favoritos",navCompare:"Comparador",navSeason:"Temporada y eventos",filters:"Filtros",close:"Cerrar",clear:"Borrar",viewing:"Viendo",version:"Versión",latestData:"Última versión, datos actuales",oldData:"Versión anterior, datos históricos",
+    navTeam:"Mi equipo",teamClear:"Vaciar",bench:"Suplentes",teamHint:"Tocá un lugar de la cancha para elegir un jugador. El punto verde indica que juega en su posición, el amarillo en una parecida y el rojo fuera de posición.",teamOvr:"Media del equipo",teamAtk:"Ataque",teamMid:"Medio",teamDef:"Defensa",teamValue:"Valor",teamCount:"Titulares",pickTitle:"Elegir jugador",onlyPos:"Solo esta posición",removeP:"Sacar",teamDefault:"Mi equipo",progress:"Progreso por versión",progressOne:"Por ahora hay una sola versión cargada. Cuando subas la próxima, acá vas a ver cómo cambió esta carta.",progressSpecial:"Las cartas especiales no cambian entre versiones.",notInVer:"no estaba",navPlayers:"Jugadores",navFavs:"Mis favoritos",navCompare:"Comparador",navSeason:"Temporada y eventos",filters:"Filtros",close:"Cerrar",clear:"Borrar",viewing:"Viendo",version:"Versión",latestData:"Última versión, datos actuales",oldData:"Versión anterior, datos históricos",
     searchName:"Buscar por nombre",searchPh:"Ej.: Paredes, Mbappé…",position:"Posición",cardType:"Tipo de carta",country:"País",club:"Club",allCountries:"Todos los países",allClubs:"Todos los clubes",foot:"Pie hábil",footAll:"Todos",footL:"Zurdo",footR:"Diestro",
     ovrRange:"Rango de OVR",height:"Altura (cm)",ovrMin:"OVR mínimo",ovrMax:"OVR máximo",hMin:"Altura mínima",hMax:"Altura máxima",onlyFavs:"Solo mis favoritos",reset:"Restablecer filtros",share:"Compartir",shareTip:"Copiar un enlace con estos filtros",
     players1:"jugador encontrado",playersN:"jugadores encontrados",allPos:"Todas las posiciones",allTypes:"Todos los tipos de carta",
@@ -727,7 +795,7 @@ const I18N = {
     showHidden:"Incluir ficticios y plantillas",stBase:"Base",stSpecial:"Especiales",noClub:"Sin club en el juego",footB:"Ambos",age:"Edad",rarity:"Rareza",otherCards:"Otras cartas de este jugador",loading:"Cargando jugadores…",tCOM:"Común",tRAR:"Rara",tLEG:"Legendaria",tSPE:"Especial",
     communityBody:"Sumate a la comunidad para hablar de fichajes, eventos y plantillas.",donateBody:"Si la página te sirve, podés apoyar el mantenimiento del sitio.",alias:"Alias",openLink:"Abrir enlace"},
   en:{menu:"Menu",brandSub:"Players",online:"online",onlineDemo:"Demo counter: connect it to your server",community:"Community",donate:"Support the project",about:"About & how to use",notes:"Release notes",theme:"Toggle light/dark theme",language:"Language",
-    navPlayers:"Players",navFavs:"My favorites",navCompare:"Compare",navSeason:"Season & events",filters:"Filters",close:"Close",clear:"Clear",viewing:"Viewing",version:"Version",latestData:"Latest version, current data",oldData:"Older version, historical data",
+    navTeam:"My team",teamClear:"Clear",bench:"Substitutes",teamHint:"Tap a spot on the pitch to pick a player. Green dot: natural position, yellow: similar, red: out of position.",teamOvr:"Team rating",teamAtk:"Attack",teamMid:"Midfield",teamDef:"Defence",teamValue:"Value",teamCount:"Starters",pickTitle:"Pick a player",onlyPos:"Only this position",removeP:"Remove",teamDefault:"My team",progress:"Progress by version",progressOne:"Only one version loaded so far. When you upload the next one you will see how this card changed.",progressSpecial:"Special cards don't change between versions.",notInVer:"not in",navPlayers:"Players",navFavs:"My favorites",navCompare:"Compare",navSeason:"Season & events",filters:"Filters",close:"Close",clear:"Clear",viewing:"Viewing",version:"Version",latestData:"Latest version, current data",oldData:"Older version, historical data",
     searchName:"Search by name",searchPh:"e.g. Paredes, Mbappé…",position:"Position",cardType:"Card type",country:"Country",club:"Club",allCountries:"All countries",allClubs:"All clubs",foot:"Preferred foot",footAll:"All",footL:"Left",footR:"Right",
     ovrRange:"OVR range",height:"Height (cm)",ovrMin:"Minimum OVR",ovrMax:"Maximum OVR",hMin:"Minimum height",hMax:"Maximum height",onlyFavs:"Only my favorites",reset:"Reset filters",share:"Share",shareTip:"Copy a link with these filters",
     players1:"player found",playersN:"players found",allPos:"All positions",allTypes:"All card types",
@@ -1092,6 +1160,7 @@ function openPlayer(id){
       </dl>
       <h3>${t("stats")}</h3>
       <div class="stats">${keys.map(k=>`<div class="stat"><span class="n">${t(k)}</span><span class="v">${p.stats[k].toFixed(1)}</span><span class="b"><i style="width:${p.stats[k]}%;background:${statColor(p.stats[k])}"></i></span></div>`).join("")}</div>
+      <h3>${t("progress")}</h3><div id="progBox"><p class="dev-hint">${t("loading")}</p></div>
       ${others.length?`<h3>${t("otherCards")}</h3><div class="chips" style="margin-bottom:12px">${others.map(o=>`<button class="chip" type="button" data-open="${o.id}" style="padding-right:11px">${o.ovr} · ${t("t"+o.type)}${o.year?" "+o.year:""}</button>`).join("")}</div>`:""}
       <div class="det-actions">
         <button class="btn" type="button" data-dact="fav" data-id="${id}">${icon("i-star")}${fav?t("remFav"):t("addFav")}</button>
@@ -1099,6 +1168,22 @@ function openPlayer(id){
         <button class="btn primary" type="button" data-dact="sim" data-id="${id}">${icon("i-bolt")}${t("toSim")}</button>
       </div>
     </div></div>`);
+  renderProgress(p);
+}
+let HIST=null;
+async function loadHist(){if(HIST) return HIST; try{HIST=await (await fetch("historial.json")).json()}catch(e){HIST={versiones:[],cartas:{}}} return HIST}
+async function renderProgress(p){
+  const box=$("#progBox"); if(!box) return;
+  if(p.special){box.innerHTML=`<p class="dev-hint">${t("progressSpecial")}</p>`;return}
+  const H=await loadHist(); const rows=H.cartas[p.id]||[];
+  if(H.versiones.length<2){box.innerHTML=`<p class="dev-hint">${t("progressOne")}</p>`;return}
+  const pts=H.versiones.map((v,i)=>{const r=rows[i];if(!r) return {v,o:null};const st={};FILE_KEYS.forEach((k,j)=>st[k]=r[1][j]/10);return {v,o:ovrOf(r[0],st),st,pos:r[0]}});
+  const vals=pts.filter(x=>x.o!=null).map(x=>x.o), mx=Math.max(...vals), mn=Math.min(...vals)-3;
+  const last=pts.length-1, prev=[...pts].slice(0,last).reverse().find(x=>x.o!=null), now=pts[last];
+  let chg="";
+  if(prev&&now.o!=null){const ks=p.pos==="GK"?GK_KEYS:OUT_KEYS;chg=ks.map(k=>{const d=Math.round((now.st[k]-prev.st[k])*10)/10;return d?`<span class="${d>0?"dlt-up":"dlt-dn"}">${ABBR[lang][k]} ${d>0?"+":""}${d.toFixed(1)}</span>`:""}).join("")}
+  box.innerHTML=`<div class="prog">${pts.map((x,i)=>{const pr=i?pts.slice(0,i).reverse().find(y=>y.o!=null):null,d=x.o!=null&&pr?Math.floor(x.o)-Math.floor(pr.o):0;
+    return `<div class="pv${i===last?" cur":""}">${x.o!=null?`<em class="${d>0?"dlt-up":d<0?"dlt-dn":""}">${d?(d>0?"+":"")+d:""}</em><b>${Math.floor(x.o)}</b><i style="height:${Math.max(10,(x.o-mn)/(mx-mn||1)*80)}px"></i>`:`<b>—</b><i style="height:4px;opacity:.4"></i>`}<span>${esc(x.v)}</span></div>`}).join("")}</div>${chg?`<div class="chg">${chg}</div>`:""}`;
 }
 const CMP_COLORS=["#1b5cff","#e0475b","#12a37a"];
 function openCompare(){
@@ -1430,10 +1515,69 @@ $("#pPhys").onclick=()=>preset("fit"); $("#pTech").onclick=()=>preset("tech"); $
   $("#simClear").onclick=()=>{S.id=null;S.d={};input.value="";$("#simClear").hidden=true;renderSim()};
 })();
 
+/* ============ MI EQUIPO ============ */
+const FORMS={
+ "4-3-3":[["GK",50,89],["LB",14,68],["CB",37,74],["CB",63,74],["RB",86,68],["CM",25,49],["CM",50,53],["CM",75,49],["LW",17,24],["CF",50,18],["RW",83,24]],
+ "4-4-2":[["GK",50,89],["LB",14,68],["CB",37,74],["CB",63,74],["RB",86,68],["LM",14,45],["CM",38,49],["CM",62,49],["RM",86,45],["CF",36,20],["CF",64,20]],
+ "4-2-3-1":[["GK",50,89],["LB",14,68],["CB",37,74],["CB",63,74],["RB",86,68],["DM",36,55],["DM",64,55],["LM",17,35],["AM",50,35],["RM",83,35],["CF",50,15]],
+ "4-1-2-1-2":[["GK",50,89],["LB",14,68],["CB",37,74],["CB",63,74],["RB",86,68],["DM",50,58],["CM",26,46],["CM",74,46],["AM",50,34],["CF",36,17],["CF",64,17]],
+ "3-5-2":[["GK",50,89],["CB",25,72],["CB",50,75],["CB",75,72],["LM",11,45],["CM",31,50],["DM",50,57],["CM",69,50],["RM",89,45],["CF",36,20],["CF",64,20]],
+ "3-4-3":[["GK",50,89],["CB",25,72],["CB",50,75],["CB",75,72],["LM",13,47],["CM",38,51],["CM",62,51],["RM",87,47],["LW",19,23],["CF",50,17],["RW",81,23]],
+ "5-3-2":[["GK",50,89],["LWB",10,62],["CB",29,72],["CB",50,75],["CB",71,72],["RWB",90,62],["CM",26,47],["CM",50,50],["CM",74,47],["CF",36,20],["CF",64,20]],
+ "4-5-1":[["GK",50,89],["LB",14,68],["CB",37,74],["CB",63,74],["RB",86,68],["LM",11,43],["CM",31,49],["DM",50,56],["CM",69,49],["RM",89,43],["CF",50,17]]
+};
+const NEAR={CF:["SS"],SS:["CF","AM"],LW:["LM","SS"],RW:["RM","SS"],LM:["LW","LWB"],RM:["RW","RWB"],AM:["CM","SS"],CM:["DM","AM"],DM:["CM","CB"],LB:["LWB","CB"],RB:["RWB","CB"],LWB:["LB","LM"],RWB:["RB","RM"],CB:["DM"],GK:[]};
+const TEAM_DEF=()=>({name:t("teamDefault"),form:"4-3-3",xi:Array(11).fill(null),bench:Array(7).fill(null)});
+let TEAM=store.get("team",null)||TEAM_DEF();
+const fitOf=(p,pos)=>!p?"":p.pos===pos||p.pos2===pos?"ok":(NEAR[pos]||[]).includes(p.pos)||(NEAR[pos]||[]).includes(p.pos2)?"mid":"bad";
+const byId=id=>id==null?null:cur().find(x=>x.id===String(id));
+function saveTeam(){store.set("team",TEAM)}
+function renderTeam(){
+  if(!$("#teamForm").options.length) $("#teamForm").innerHTML=Object.keys(FORMS).map(f=>`<option>${f}</option>`).join("");
+  $("#teamForm").value=TEAM.form; $("#teamName").value=TEAM.name;
+  const F=FORMS[TEAM.form];
+  $("#pitch").innerHTML=`<span class="box t"></span><span class="box b"></span>`+F.map(([pos,x,y],i)=>{const p=byId(TEAM.xi[i]);
+    return `<button class="slot" type="button" data-slot="${i}" style="left:${x}%;top:${y}%" aria-label="${pos}">${p?dcard(p):`<span class="empty-s">+</span>`}<span class="lbl3">${p?`<span class="fit ${fitOf(p,pos)}"></span>`:""}${pos}</span></button>`}).join("");
+  $("#bench").innerHTML=TEAM.bench.map((id,i)=>{const p=byId(id);return `<button class="slot" type="button" data-bench="${i}">${p?dcard(p):`<span class="empty-s">+</span>`}<span class="lbl3">${p?esc(p.plate||p.name):"SUP"}</span></button>`}).join("");
+  const xi=TEAM.xi.map(byId), fill=xi.filter(Boolean), avg=a=>a.length?a.reduce((s,p)=>s+p.precise,0)/a.length:0;
+  const grp=g=>F.map((f,i)=>[f[0],xi[i]]).filter(([pos,p])=>p&&g.includes(pos)).map(([,p])=>p);
+  const val=fill.filter(p=>!p.special).reduce((s,p)=>s+priceOf(p,p.ovr),0);
+  $("#teamStats").innerHTML=`<div class="big"><dt>${t("teamOvr")}</dt><dd>${fill.length?Math.floor(avg(fill)):"—"}</dd></div>
+    <div><dt>${t("teamAtk")}</dt><dd>${Math.floor(avg(grp(["CF","SS","LW","RW"])))||"—"}</dd></div><div><dt>${t("teamMid")}</dt><dd>${Math.floor(avg(grp(["LM","RM","CM","DM","AM"])))||"—"}</dd></div>
+    <div><dt>${t("teamDef")}</dt><dd>${Math.floor(avg(grp(["GK","CB","LB","RB","LWB","RWB"])))||"—"}</dd></div><div><dt>${t("teamCount")}</dt><dd>${fill.length}/11</dd></div>
+    <div class="big"><dt>${t("teamValue")}</dt><dd style="font-size:30px">${val.toLocaleString(lang==="es"?"es-AR":"en-US")} <span style="font-size:16px;color:var(--muted)">monedas</span></dd></div>`;
+  saveTeam();
+}
+function openPicker(kind,i){
+  const pos=kind==="xi"?FORMS[TEAM.form][i][0]:null, curId=kind==="xi"?TEAM.xi[i]:TEAM.bench[i];
+  const draw=()=>{const q=norm($("#pickQ").value.trim()), only=pos&&$("#pickOnly").checked, used=new Set([...TEAM.xi,...TEAM.bench].filter(Boolean).map(String));
+    const list=cur().filter(p=>!p.hidden&&!used.has(p.id)&&(!q||norm(p.name).includes(q))&&(!only||fitOf(p,pos)!=="bad")).sort((a,b)=>b.precise-a.precise).slice(0,60);
+    $("#pickList").innerHTML=list.map(p=>`<button type="button" data-pick="${p.id}"><span class="o">${p.ovr}</span>${flagEl(p)}<span class="nm"><b>${esc(p.name)}</b><span>${p.pos}${p.pos2?" / "+p.pos2:""} · ${cardLabel(p)}</span></span>${pos?`<span class="fit ${fitOf(p,pos)}"></span>`:""}</button>`).join("")||`<p class="dev-hint">${t("emptyT")}</p>`};
+  openDlg(`${t("pickTitle")}${pos?" · "+pos:""}`,`<div class="control"><svg class="i muted"><use href="#i-search"/></svg><input id="pickQ" type="search" autocomplete="off" placeholder="${t("searchPh")}"></div>
+    ${pos?`<label class="check sm" style="margin-top:8px" for="pickOnly"><input type="checkbox" id="pickOnly" checked>${t("onlyPos")}</label>`:""}
+    ${curId!=null?`<button class="btn" type="button" id="pickRemove" style="margin-top:8px">${icon("i-x")}${t("removeP")}</button>`:""}
+    <div class="pick-list" id="pickList"></div>`,true);
+  $("#pickQ").addEventListener("input",draw); pos&&$("#pickOnly").addEventListener("change",draw);
+  const set=v=>{if(kind==="xi") TEAM.xi[i]=v; else TEAM.bench[i]=v; dlg.close(); renderTeam()};
+  $("#pickList").addEventListener("click",e=>{const b=e.target.closest("[data-pick]");if(b) set(b.dataset.pick)});
+  $("#pickRemove")&&$("#pickRemove").addEventListener("click",()=>set(null));
+  draw(); setTimeout(()=>$("#pickQ").focus(),50);
+}
+$("#pitch").addEventListener("click",e=>{const b=e.target.closest("[data-slot]");if(b) openPicker("xi",+b.dataset.slot)});
+$("#bench").addEventListener("click",e=>{const b=e.target.closest("[data-bench]");if(b) openPicker("bench",+b.dataset.bench)});
+$("#teamForm").onchange=e=>{TEAM.form=e.target.value;renderTeam()};
+$("#teamName").oninput=e=>{TEAM.name=e.target.value;saveTeam()};
+$("#teamClear").onclick=()=>{TEAM=TEAM_DEF();renderTeam()};
+$("#teamShare").onclick=()=>{let base;try{base=location.origin&&location.origin!=="null"?location.origin+location.pathname:location.href.split("?")[0].split("#")[0]}catch(x){base=""}
+  copyText(`${base}?eq=${encodeURIComponent(TEAM.form)}~${TEAM.xi.map(v=>v??"").join(",")}~${TEAM.bench.map(v=>v??"").join(",")}~${encodeURIComponent(TEAM.name)}#equipo`)};
+function readTeamUrl(){try{const q=new URLSearchParams(location.search).get("eq");if(!q) return;const [f,xi,bn,nm]=q.split("~");if(!FORMS[f]) return;
+  TEAM={name:decodeURIComponent(nm||t("teamDefault")),form:f,xi:Array.from({length:11},(_,i)=>(xi||"").split(",")[i]||null),bench:Array.from({length:7},(_,i)=>(bn||"").split(",")[i]||null)}}catch(e){}}
+
 /* Vistas (hash) */
 function showView(){
-  const v=location.hash==="#jugadores"?"jugadores":"simulador";
-  $("#viewSim").hidden=v!=="simulador"; $("#viewPlayers").hidden=v!=="jugadores";
+  const v=location.hash==="#jugadores"?"jugadores":location.hash==="#equipo"?"equipo":"simulador";
+  $("#viewSim").hidden=v!=="simulador"; $("#viewPlayers").hidden=v!=="jugadores"; $("#viewTeam").hidden=v!=="equipo";
+  if(v==="equipo") renderTeam();
   document.querySelectorAll(".vtab").forEach(a=>a.setAttribute("aria-selected",a.dataset.view===v));
   document.querySelectorAll("#drawer [data-nav]").forEach(b=>b.classList.toggle("active",(b.dataset.nav==="sim"&&v==="simulador")||(b.dataset.nav==="players"&&v==="jugadores")));
   $("#tray").classList.toggle("off",v!=="jugadores"); renderTray();
@@ -1449,7 +1593,7 @@ async function boot(){
   let rows=window.PLAYERS_DATA;
   if(!rows){ try{ rows=await (await fetch("players.json")).json() }catch(e){ rows=[] } }
   loadPlayers(rows);
-  readUrl();
+  readUrl(); readTeamUrl();
   cmp=store.get("cmp",[]).map(String).filter(id=>ALL.some(b=>b.id===id)).slice(0,CONFIG.compareMax);
   setLang(lang);
   setInterval(()=>{renderRibbon()},30000);
