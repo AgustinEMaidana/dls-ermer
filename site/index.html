@@ -352,6 +352,12 @@ footer p{margin:0;color:var(--muted);font-size:12.5px;max-width:60ch}
 .gc-st b{font-family:var(--f-dls);font-weight:400;font-size:6cqi;-webkit-text-stroke:.14cqi currentColor;line-height:1;margin-bottom:1.1cqi}
 .gc-st span{width:12.6cqi;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#000;font-family:var(--f-dls);font-weight:400;font-size:6.3cqi;line-height:1;-webkit-text-stroke:.14cqi currentColor}
 .gc-st.up span{box-shadow:0 0 0 .35cqi #4ecb67}
+.gc-st.tap{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.gc-st.tap span{transition:transform .12s}
+.gc-st.tap:hover span,.gc-st.tap:focus-visible span{transform:scale(1.07)}
+.gc-st.tap:active span{transform:scale(.94)}
+.gc-st.sel span{box-shadow:0 0 0 .5cqi #fff,0 0 0 1.1cqi var(--accent)}
+.gc-st.sel.up span{box-shadow:0 0 0 .5cqi #4ecb67,0 0 0 1.1cqi #fff}
 .gc-card{position:absolute;left:57.2%;top:8.6%;width:39.1%}
 .gc-foot{position:absolute;left:0;right:0;bottom:0;height:14.1%;background:var(--pf,#3f4248)}
 .gc-foot .hf{position:absolute;left:3.5%;top:52%;transform:translateY(-50%);font-family:var(--f-dls);font-weight:400;font-size:6.4cqi;-webkit-text-stroke:.14cqi currentColor;line-height:1;white-space:nowrap}
@@ -1450,7 +1456,7 @@ function renderSim(){
   const SX=[8.2,21.6,35.1,48.6], LY=[25.2,59.2];
   $("#simCard").innerHTML=`<div class="gc${p.special?" sp":""}" style="--tier:${tierVar(p.type)}">
       <div class="gc-name">${esc(p.name)}</div>
-      ${ks.map((k,i)=>{const c=curOf(p,k);return `<div class="gc-st ${S.d[k]?"up":""}" style="left:${SX[i%4]}%;top:calc(${LY[i>>2]}% - 6.4cqi)"><b>${ABBR[lang][k]}</b><span style="color:${statCol(c)}">${c>=100?"100":fx(c)}</span></div>`}).join("")}
+      ${ks.map((k,i)=>{const c=curOf(p,k);const can=upgOf(p).includes(k);return `<div class="gc-st ${S.d[k]?"up":""} ${can?"tap":""} ${can&&S.sel===k?"sel":""}" ${can?`data-gst="${k}" role="button" tabindex="0" aria-pressed="${S.sel===k}" aria-label="${ABBR[lang][k]} ${fx(c)}"`:""} style="left:${SX[i%4]}%;top:calc(${LY[i>>2]}% - 6.4cqi)"><b>${ABBR[lang][k]}</b><span style="color:${statCol(c)}">${c>=100?"100":fx(c)}</span></div>`}).join("")}
       <div class="gc-card">${dcard(p,ovrNow,maxed(p),pct)}</div>
       <div class="gc-foot"><span class="hf">${p.h}<small>cm</small>${p.foot==="L"?t("footL"):p.foot==="R"?t("footR"):t("footB")}</span>${price?`<span class="pr">${price.toLocaleString(lang==="es"?"es-AR":"en-US")}</span><span class="coin"></span>`:""}</div>
     </div>
@@ -1504,6 +1510,15 @@ function openBuilds(){
 }
 $("#simVer").onchange=e=>setSimVer(e.target.value);
 $("#simSugg").addEventListener("click",e=>{const b=e.target.closest("[data-sim]");if(b)selectSim(b.dataset.sim)});
+function pickGcStat(e){
+  const b=e.target.closest("[data-gst]"); if(!b) return;
+  S.sel=b.dataset.gst; renderSim();
+  // en el celular el editor queda abajo: lo acerca a la vista
+  const ed=$("#simStats"), r=ed.getBoundingClientRect();
+  if(r.top>innerHeight*.75||r.bottom<0) ed.scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("#simCard").addEventListener("click",pickGcStat);
+$("#simCard").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.closest("[data-gst]")){e.preventDefault();pickGcStat(e)}});
 $("#simStats").addEventListener("click",e=>{const b=e.target.closest("[data-stat]");if(b){S.sel=b.dataset.stat;renderSim()}});
 $("#simPanel").addEventListener("click",e=>{
   if(e.target.closest("#costBtn")){openSample();return}
