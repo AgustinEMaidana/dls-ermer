@@ -40,6 +40,12 @@ def main():
     # cartas especiales -> carta base: mismo nombre y fecha de nacimiento
     clave = lambda p: (p.get('fname') or '', p.get('lname') or '', p.get('birth_year'), p.get('birth_month'), p.get('birth_day'))
     base_de = {clave(p): p['id'] for p in P if p['card_type'] == 'normal'}
+    # si falta la fecha (pasa en cartas nuevas): mismo nombre y año de nacimiento
+    nom = lambda p: (p.get('fname') or '', p.get('lname') or '')
+    base_nom = {}
+    for q in sorted((q for q in P if q['card_type'] == 'normal'), key=lambda q: (bool(q.get('retired')), -q['id'])):
+        base_nom.setdefault(nom(q) + (q.get('birth_year'),), q['id'])     # la más nueva que siga en el juego
+    pais_cc = {q.get('country'): q.get('flag_code') for q in P if q.get('flag_code')}
     rows = []
     for p in P:
         tipo = p['card_type']; especial = tipo != 'normal'
@@ -47,14 +53,20 @@ def main():
         nombre = ' '.join(str(x) for x in (p.get('fname'), p.get('lname')) if x).strip() or str(p.get('name') or '')
         nac = f"{p.get('birth_year') or 1900:04d}-{p.get('birth_month') or 1:02d}-{p.get('birth_day') or 1:02d}"
         if p.get('hidden'): nac = '1900-01-01'          # la página oculta estos por defecto
-        cc = (p.get('flag_code') or '').lower() or None
+        cc = (p.get('flag_code') or pais_cc.get(p.get('country')) or '').lower() or None
         club = p.get('team_name') if p.get('team_name') not in (None, '', 'Free Agent') else None
-        rows.append([p['id'], base_de.get(clave(p)) if especial else None, nombre, cc, club, p.get('pos') or 'CM', p.get('sec_pos'),
+        rows.append([p['id'], (base_de.get(clave(p)) or base_nom.get(nom(p) + (p.get('birth_year'),))) if especial else None, nombre, cc, club, p.get('pos') or 'CM', p.get('sec_pos'),
                      FOOT.get(p.get('foot'), 'R'), p.get('height'), p.get('weight'), nac,
                      'LEG' if especial else rareza(fo), TIPOS.get(tipo, 'SPE') if especial else rareza(fo),
                      int(p['year']) if especial and str(p.get('year') or '').isdigit() else None,
                      s10(p.get('stats') or {}, p.get('pos') == 'GK'), cc2nid.get(cc), placa(p.get('game_name')) or str(p.get('lname') or nombre),
                      None, fo, None if p.get('on_market') is None else int(bool(p['on_market'])), int(bool(p.get('retired'))), p.get('dynamic_level')])
+    # a varias cartas especiales hung no les guarda el país: se toma de la carta base
+    por_id = {r[0]: r for r in rows}
+    for r in rows:
+        b = por_id.get(r[1])
+        if b and not r[3]: r[3], r[15] = b[3], b[15]
+        if b and r[15] is None: r[15] = b[15]
     A.log(f'{len(rows)} cartas de hung1001')
     A.fotos(rows, {})
     A.guardar_jugadores(rows)
