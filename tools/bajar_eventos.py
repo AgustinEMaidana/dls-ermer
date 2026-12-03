@@ -68,6 +68,36 @@ def torneo(e):
         'premios': e.get('rewards'), 'partido': e.get('matchRewards'),
     }
 
+ICONOS = {'Physios': ('physio', 'clr'), 'FitnessCoaches': ('fitness', 'clr'), 'TechnicalCoaches': ('technical', 'clr'), 'Scouts': ('scout', 'clr'),
+          'FormBoosts': ('form', 'clr'), 'DreamPointBoost': ('dp', 'clr'), 'SpecialCoaches': ('special_coach', 'clr'), 'GKCoaches': ('gk', 'clr'),
+          'Agents': ('agent', 'rl'), 'DreamStarAgents': ('dreamagent', 'r'), 'DynamicStarAgents': ('agent', 'rl'), 'DreamPoints': ('dreampoints', 'c')}
+RAR = {'c': 'common', 'r': 'rare', 'l': 'legendary'}
+
+def iconos():
+    """Íconos de los premios de los pases (monedas, gemas, entrenadores, fisios…) en site/eventos/premios/."""
+    carpeta = os.path.join(LOGOS, 'premios'); os.makedirs(carpeta, exist_ok=True)
+    pedidos = [('coin.png', 'https://dls-hung1001.io.vn/dls-card-assets/icons/coin.png'),
+               ('gems.png', 'https://dls-hung1001.io.vn/dls-card-assets/icons/diamond.png')]
+    for archivo, tiene in set(ICONOS.values()):
+        for c in tiene: pedidos.append((f'{RAR[c]}_{archivo}.png', f'https://media.dls-hung1001.io.vn/seasons/rewards/v5/{RAR[c]}_{archivo}.png'))
+    for nombre, url in pedidos:
+        ruta = os.path.join(carpeta, nombre)
+        if os.path.exists(ruta): continue
+        try:
+            b = bajar(url, 20)
+            if b[:4] in (b'\x89PNG', b'RIFF'): open(ruta, 'wb').write(b)
+        except Exception as e: print('  sin ícono', nombre, e)
+    return {k: {'f': v[0], 'r': [RAR[c] for c in v[1]]} for k, v in ICONOS.items()}
+
+def premios_pases():
+    """Premios de cada nivel de los pases (tabla seasons de la base de hung)."""
+    try:
+        sys.path.insert(0, os.path.dirname(__file__))
+        from bajar_hung import get
+        return {str(f['id']): f.get('prizes') for f in get('seasons?select=id,prizes') if f.get('prizes')}
+    except Exception as e:
+        print('sin premios de pases:', e); return {}
+
 def main():
     os.makedirs(LOGOS, exist_ok=True)
     try:
@@ -80,12 +110,17 @@ def main():
                    'ini': s.get('start'), 'fin': s.get('end'), 'logo': logo(s.get('logoUrl')),
                    'c1': s.get('colorTop'), 'c2': s.get('colorBottom'), 'tx': s.get('textColor'), 'premios': s.get('rewardCount')}
                   for s in d['seasons']],
+        'iconos': iconos(),
         'torneos': [torneo(e) for e in d['events']],
         'drafts': [torneo(e) for e in d['drafts']],
         'classic': [{'id': c['id'], 'n': c.get('name'), 'ini': c.get('startsAt'), 'fin': c.get('endsAt'), 'logo': logo(c.get('logoUrl')),
                      'jugadores': c.get('players') or [], 'niveles': c.get('tiers') or [], 'puntos': c.get('matchPoints') or []}
                     for c in d['classicTours']],
     }
+    pr = premios_pases()
+    for x in out['pases']:
+        q = pr.get(str(x['id'])) or {}
+        x['tabla'] = {'premium': q.get('Premium') or [], 'gratis': q.get('Standard') or q.get('Free') or []}
     json.dump(out, open(os.path.join(SITE, 'eventos.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print(f"eventos: {len(out['pases'])} pases, {len(out['torneos'])} torneos, {len(out['drafts'])} drafts, {len(out['classic'])} classic")
 
