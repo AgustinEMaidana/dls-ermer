@@ -212,7 +212,9 @@ kbd{font-family:var(--f-mono);font-size:11px;padding:1px 6px;border-radius:5px;b
 .pc-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;border-top:1px solid var(--line);padding-top:8px}
 .mk{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .mk.m{color:var(--good)} .mk.n{color:var(--muted)} .mk.r{color:var(--bad)}
-.mk svg{width:15px;height:15px}
+.mk svg{width:15px;height:15px;flex:none}
+.pc-meta .mk{flex:none;overflow:visible}
+#fCountryFlag{display:inline-flex;align-items:center}
 .cmp-btn{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);font-size:11.5px;font-weight:700}
 .cmp-btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .cmp-btn svg{width:14px;height:14px}
@@ -677,7 +679,7 @@ footer p{margin:0;color:var(--muted);font-size:12.5px;max-width:60ch}
 
     <div class="field combo" id="comboCountry">
       <label for="fCountry" data-i18n="country">País</label>
-      <div class="control"><span class="flag" id="fCountryFlag">🌍</span><input id="fCountry" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="lCountry" autocomplete="off" spellcheck="false" data-i18n-ph="allCountries"><button class="clear-x" type="button" hidden data-i18n-aria="clear"><svg class="i"><use href="#i-x"/></svg></button></div>
+      <div class="control"><span class="flag" id="fCountryFlag"><svg class="i muted"><use href="#i-globe"/></svg></span><input id="fCountry" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="lCountry" autocomplete="off" spellcheck="false" data-i18n-ph="allCountries"><button class="clear-x" type="button" hidden data-i18n-aria="clear"><svg class="i"><use href="#i-x"/></svg></button></div>
       <ul class="combo-list" id="lCountry" role="listbox" hidden></ul>
     </div>
     <div class="field combo" id="comboClub">
@@ -1145,7 +1147,7 @@ function makeCombo(key,getItems){
 function setCombo(key,v){
   const c=combos[key]; if(!c) return;
   c.input.value=c.label(v); c.clear.hidden=!v;
-  if(key==="country") $("#fCountryFlag").textContent=v?flag(v):"🌍";
+  if(key==="country"){const pp=v&&ALL.find(x=>x.cc===v&&x.nid!=null); $("#fCountryFlag").innerHTML=!v?icon("i-globe","i muted"):pp?flagEl(pp):esc(flag(v))}
 }
 function countsBy(field){const m=new Map();cur().forEach(p=>{if(p[field])m.set(p[field],(m.get(p[field])||0)+1)});return m}
 
