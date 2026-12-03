@@ -28,6 +28,10 @@ def s10(st, gk=False):
 def vorden(key):  # "v122026" -> 202612
     return int(key[3:7]) * 100 + int(key[1:3])
 
+# jugador -> equipo en el juego (club antes que selección), sacado de teamplayerlinks.dat de game.pak
+_eq = os.path.join(os.path.dirname(__file__), 'equipos_juego.json')
+EQ_JUEGO = json.load(open(_eq, encoding='utf-8')) if os.path.exists(_eq) else {}
+
 def main():
     FV.actualizar_indice()
     P = json.load(open(os.path.join(H, 'players.json'), encoding='utf-8'))
@@ -56,6 +60,7 @@ def main():
         cc = (p.get('flag_code') or pais_cc.get(p.get('country')) or '').lower() or None
         club = p.get('team_name') if p.get('team_name') not in (None, '', 'Free Agent') else None
         if not club and p.get('squads'): club = p['squads'][0]   # sin club: el equipo donde está en el juego (por ejemplo su selección)
+        if not club: club = EQ_JUEGO.get(str(p['id']))   # equipos sacados de game.pak (club o selección)
         rows.append([p['id'], (base_de.get(clave(p)) or base_nom.get(nom(p) + (p.get('birth_year'),))) if especial else None, nombre, cc, club, p.get('pos') or 'CM', p.get('sec_pos'),
                      FOOT.get(p.get('foot'), 'R'), p.get('height'), p.get('weight'), nac,
                      'LEG' if especial else rareza(fo), TIPOS.get(tipo, 'SPE') if especial else rareza(fo),
@@ -68,6 +73,7 @@ def main():
         b = por_id.get(r[1])
         if b and not r[3]: r[3], r[15] = b[3], b[15]
         if b and r[15] is None: r[15] = b[15]
+        if b and not r[4]: r[4] = b[4]          # club de la carta base
     A.log(f'{len(rows)} cartas de hung1001')
     A.fotos(rows, {})
     A.guardar_jugadores(rows)
