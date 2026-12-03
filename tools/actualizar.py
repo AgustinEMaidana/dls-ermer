@@ -117,7 +117,7 @@ def fotos(rows, files):
     for k in viejas: have.discard(k); sin.discard(k)
     faltan = [str(r[0]) for r in rows if (not str(r[10]).startswith('1900') or str(r[0]) in viejas) and str(r[0]) not in have and str(r[0]) not in sin]
     if faltan and os.environ.get('SIN_DESCARGAS') != '1':
-        log(f'bajando {len(faltan)} fotos que faltan (de a 4, sin apuro)...')
+        log(f'bajando {len(faltan)} fotos que faltan ...')
         def one(pid):
             pref = quiere.get(pid, f'player-{pid}')[len(f'player-{pid}'):]
             for suf in dict.fromkeys((pref, '-v122026', '')):
@@ -135,7 +135,7 @@ def fotos(rows, files):
                     except Exception:
                         time.sleep(2 * (intento + 1))
             return False
-        with ThreadPoolExecutor(4) as ex:
+        with ThreadPoolExecutor(int(os.environ.get('FOTOS_A_LA_VEZ', 15))) as ex:
             res = list(ex.map(one, faltan))
         sin |= {p for p, ok in zip(faltan, res) if not ok and p not in viejas}
         json.dump(reg, open(reg_p, 'w'), separators=(',', ':'), sort_keys=True)

@@ -67,7 +67,7 @@ def bajar(nombres, carpeta, log=print):
     os.makedirs(carpeta, exist_ok=True)
     faltan = [n for n in nombres if not os.path.exists(os.path.join(carpeta, n + '.webp'))]
     if not faltan: return set()
-    log(f'bajando {len(faltan)} fotos de hung (de a 4)...')
+    log(f'bajando {len(faltan)} fotos de hung ...')
     malas, hechas = set(), [0]
     def una(n):
         for intento in range(3):
@@ -86,7 +86,7 @@ def bajar(nombres, carpeta, log=print):
             except Exception:
                 time.sleep(2 * (intento + 1))
         malas.add(n)
-    with ThreadPoolExecutor(4) as ex: list(ex.map(una, faltan))
+    with ThreadPoolExecutor(int(os.environ.get('FOTOS_A_LA_VEZ', 15))) as ex: list(ex.map(una, faltan))
     log(f'{hechas[0]} bajadas, {len(malas)} no están')
     return malas
 
