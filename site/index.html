@@ -550,8 +550,6 @@ footer p{margin:0;color:var(--muted);font-size:12.5px;max-width:60ch}
     <button class="ibtn" id="btnMenu" type="button" data-i18n-aria="menu"><svg class="i"><use href="#i-menu"/></svg></button>
     <div class="brand"><span class="brand-mark"></span>DLS ERMER<small data-i18n="brandSub">Jugadores</small></div>
     <div class="spacer"></div>
-    <button class="ibtn" type="button" id="btnAbout" data-i18n-aria="about"><svg class="i"><use href="#i-help"/></svg></button>
-    <button class="ibtn hide-sm" type="button" id="btnNotes" data-i18n-aria="notes"><svg class="i"><use href="#i-notes"/></svg></button>
     <button class="ibtn" type="button" id="btnTheme" data-i18n-aria="theme"><svg class="i"><use id="themeIcon" href="#i-moon"/></svg></button>
     <div class="lang">
       <button class="ibtn" type="button" id="btnLang" aria-haspopup="menu" aria-expanded="false" data-i18n-aria="language"><svg class="i"><use href="#i-globe"/></svg></button>
@@ -570,8 +568,6 @@ footer p{margin:0;color:var(--muted);font-size:12.5px;max-width:60ch}
   <button class="nav" type="button" data-nav="favs"><svg class="i"><use href="#i-star"/></svg><span data-i18n="navFavs">Mis favoritos</span></button>
   <button class="nav" type="button" data-nav="compare"><svg class="i"><use href="#i-cmp"/></svg><span data-i18n="navCompare">Comparador</span></button>
   <div class="sep"></div>
-  <button class="nav" type="button" data-nav="notes"><svg class="i"><use href="#i-notes"/></svg><span data-i18n="notes">Notas de versión</span></button>
-  <button class="nav" type="button" data-nav="about"><svg class="i"><use href="#i-help"/></svg><span data-i18n="about">Acerca de y cómo usar</span></button>
 </nav>
 <div class="scrim" id="scrim" hidden></div>
 
@@ -588,6 +584,10 @@ footer p{margin:0;color:var(--muted);font-size:12.5px;max-width:60ch}
 <section class="wrap sim" id="viewSim" aria-label="Simulador de mejoras">
   <div class="sim-col">
     <div class="panel">
+      <div class="field" id="simVerField">
+        <label for="simVer" data-i18n="version">Versión</label>
+        <div class="control"><svg class="i muted"><use href="#i-layers"/></svg><select id="simVer"></select></div>
+      </div>
       <div class="field combo" id="comboSim">
         <label for="simQ" data-i18n="simSearch">Buscar un jugador</label>
         <div class="control"><svg class="i muted"><use href="#i-search"/></svg><input id="simQ" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="lSim" autocomplete="off" spellcheck="false" data-i18n-ph="simSearchPh"><button class="clear-x" type="button" id="simClear" hidden data-i18n-aria="clear"><svg class="i"><use href="#i-x"/></svg></button></div>
@@ -1328,7 +1328,7 @@ $("#btnOpenFilters").onclick=()=>{$("#filters").classList.add("open");scrim.hidd
 $("#btnCloseFilters").onclick=closeOverlays; scrim.onclick=closeOverlays;
 $("#drawer").addEventListener("click",e=>{const b=e.target.closest("[data-nav]");if(!b)return;closeOverlays();
   ({sim:()=>{location.hash="simulador"},players:()=>{location.hash="jugadores";update({fav:false});syncControls()},favs:()=>{location.hash="jugadores";update({fav:true,status:""});syncControls()},compare:openCompare,season:openSeason,notes:openNotes,about:openAbout})[b.dataset.nav]()});
-$("#btnAbout").onclick=openAbout; $("#btnNotes").onclick=openNotes;
+
 
 /* Tema */
 function applyTheme(th){
@@ -1370,8 +1370,8 @@ const SIM = {
 };
 const ABBR = {es:{spd:"VEL",acc:"ACE",sta:"RES",str:"FUE",ctl:"CON",pas:"PAS",sht:"DIS",tck:"ENT",han:"MAN",ref:"REA"},
               en:{spd:"SPE",acc:"ACC",sta:"STA",str:"STR",ctl:"CON",pas:"PAS",sht:"SHO",tck:"TAC",han:"GKH",ref:"GKR"}};
-const S = {id:null, d:{}, sel:null, dec:store.get("simDec",false)};
-const simData = ()=>cur();
+const S = {id:null, d:{}, sel:null, ver:null, dec:store.get("simDec",false)};
+const simData = ()=>dataOf(S.ver||VERSIONS[0].id);
 const simP = ()=>S.id?simData().find(p=>p.id===S.id):null;
 const keysOf = p=>p.pos==="GK"?GK_KEYS:OUT_KEYS;
 const isGK = p=>p.pos==="GK";
@@ -1395,7 +1395,18 @@ function nextVal(p,k,add){
 function canUp(p,k){return upgOf(p).includes(k)&&curOf(p,k)<SIM.max&&nextVal(p,k,.1)>curOf(p,k)}
 function maxed(p){const u=upgOf(p);return u.length>0&&(SIM.budget-usedPts()<.05||u.every(k=>curOf(p,k)>=SIM.max))}
 function six(p){return !isGK(p)&&p.type!=="DS"&&SIM.six.reduce((a,k)=>a+(SIM.max-p.stats[k])*coefOf(p,k),0)<=SIM.budget+1e-9}
-function openSim(id){location.hash="simulador";selectSim(id);scrollTo({top:0,behavior:"smooth"})}
+function openSim(id){S.ver=F.ver; fillSimVer(); location.hash="simulador";selectSim(id);scrollTo({top:0,behavior:"smooth"})}
+function fillSimVer(){
+  const sel=$("#simVer"); if(!sel) return;
+  sel.innerHTML=VERSIONS.map(v=>`<option value="${v.id}">${esc(v.label)}${v.latest?" ★":""}</option>`).join("");
+  sel.value=S.ver||VERSIONS[0].id; $("#simVerField").hidden=VERSIONS.length<2;
+}
+async function setSimVer(ver){
+  if(!isLatest(ver)) await loadHist();
+  S.ver=isLatest(ver)?null:ver; fillSimVer();
+  const keep=S.id&&simData().some(p=>p.id===S.id);
+  if(keep) selectSim(S.id); else {S.id=null; S.d={}; $("#simQ").value=""; $("#simClear").hidden=true; renderSim()}
+}
 function selectSim(id,d){
   S.id=id; S.d={}; const p=simP(); if(!p){S.id=null;renderSim();return}
   S.sel=isGK(p)?"ref":keysOf(p)[0];
@@ -1491,6 +1502,7 @@ function openBuilds(){
     const sum=Object.entries(b.d).map(([k,v])=>`+${(v/10).toFixed(1)} ${ABBR[lang][k]}`).join(" · ");
     return `<div class="build"><span class="o">${Math.floor(b.ovr+1e-9)}</span><div class="m"><b>${esc(p.name)} · ${cardLabel(p)}</b><span>${sum}</span></div><button class="btn" type="button" data-bload="${i}">${t("load")}</button><button class="ibtn" type="button" data-bdel="${i}" aria-label="${t("del")}">${icon("i-x")}</button></div>`}).join("")}</div>`:`<p class="dev-hint">${t("noBuilds")}</p>`,true);
 }
+$("#simVer").onchange=e=>setSimVer(e.target.value);
 $("#simSugg").addEventListener("click",e=>{const b=e.target.closest("[data-sim]");if(b)selectSim(b.dataset.sim)});
 $("#simStats").addEventListener("click",e=>{const b=e.target.closest("[data-stat]");if(b){S.sel=b.dataset.stat;renderSim()}});
 $("#simPanel").addEventListener("click",e=>{
@@ -1508,7 +1520,7 @@ $("#simDev").addEventListener("click",e=>{
   if(a==="reset"){S.d={};renderSim()}
   else if(a==="list") openBuilds();
   else if(a==="save"){const l=store.get("builds",[]);l.unshift({id:p.id,d:{...S.d},ovr:simOvr(p),at:Date.now()});store.set("builds",l.slice(0,50));toast(t("buildSaved"))}
-  else if(a==="copy"){let base;try{base=location.origin&&location.origin!=="null"?location.origin+location.pathname:location.href.split("?")[0].split("#")[0]}catch(x){base=""}copyText(`${base}?sim=${p.id}&b=${buildParam()}#simulador`)}
+  else if(a==="copy"){let base;try{base=location.origin&&location.origin!=="null"?location.origin+location.pathname:location.href.split("?")[0].split("#")[0]}catch(x){base=""}copyText(`${base}?sim=${p.id}&b=${buildParam()}${S.ver?"&sv="+S.ver:""}#simulador`)}
 });
 $("#dlgBody").addEventListener("click",e=>{
   const l=e.target.closest("[data-bload]"); if(l){const b=store.get("builds",[])[+l.dataset.bload];dlg.close();if(b)selectSim(b.id,b.d);return}
@@ -1622,7 +1634,7 @@ async function boot(){
   setLang(lang);
   setInterval(()=>{renderRibbon()},30000);
   showView();
-  try{const q=new URLSearchParams(location.search);if(q.get("sim"))selectSim(q.get("sim"),parseBuild(q.get("b")));else renderSim()}catch(e){renderSim()}
+  try{const q=new URLSearchParams(location.search);const sv=q.get("sv"); if(sv&&VERSIONS.some(v=>v.id===sv)&&!isLatest(sv)){await loadHist();S.ver=sv} fillSimVer(); if(q.get("sim"))selectSim(q.get("sim"),parseBuild(q.get("b")));else renderSim()}catch(e){renderSim()}
 }
 boot();
 </script>
