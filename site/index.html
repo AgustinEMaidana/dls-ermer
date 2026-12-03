@@ -239,7 +239,7 @@ kbd{font-family:var(--f-mono);font-size:11px;padding:1px 6px;border-radius:5px;b
 .hp-it>div>img{object-fit:contain;width:42px;height:42px}
 .hp-2 .hp-it>div>img{width:50px;height:50px}
 .hp-lb{font:900 12px/1.1 var(--gf);overflow-wrap:break-word;word-break:normal;hyphens:manual;max-width:100%;color:#fff;text-transform:uppercase;text-align:center;text-shadow:rgba(0,0,0,.2) 0 1px 1px}
-.hp-2 .hp-lb{font-size:9px;letter-spacing:-.02em}
+.hp-2 .hp-lb{font-size:8.5px;letter-spacing:-.03em}
 .hp-acc{border-radius:50%;background:linear-gradient(#42a5f5,#1565c0);border:3px solid #0d47a1;display:flex;align-items:center;justify-content:center;width:42px;height:42px}
 .hp-acc svg{fill:#fff;width:24px;height:24px}
 .hp-it>.hp-pl{width:100%}.hp-pl button{all:unset;cursor:pointer;display:block;width:100%}
@@ -269,7 +269,7 @@ kbd{font-family:var(--f-mono);font-size:11px;padding:1px 6px;border-radius:5px;b
  .hp-cur>img{width:54px;height:54px}.hp-2 .hp-cur>img{width:64px;height:64px}
  .hp-am img{width:22px;height:22px}
  .hp-it>div>img{width:54px;height:54px}.hp-2 .hp-it>div>img{width:64px;height:64px}
- .hp-lb{font-size:14px}.hp-2 .hp-lb{font-size:11px;letter-spacing:-.02em}
+ .hp-lb{font-size:14px}.hp-2 .hp-lb{font-size:10px;letter-spacing:-.03em}
  .hp-acc{width:54px;height:54px}.hp-acc svg{width:30px;height:30px}
 }
 .hpov{align-items:safe center}
@@ -377,7 +377,7 @@ kbd{font-family:var(--f-mono);font-size:11px;padding:1px 6px;border-radius:5px;b
  .he-fm img{width:76px}
  .he-md{order:0}.he-mg{gap:16px}
  .he-m>img{height:54px}.he-m>.b{font-size:14px!important}
- .he-mr.two{grid-template-columns:repeat(2,minmax(0,1fr))}.he-mr.two .hp-lb{font-size:11px;letter-spacing:-.02em}
+ .he-mr.two{grid-template-columns:repeat(2,minmax(0,1fr))}.he-mr.two .hp-lb{font-size:10px;letter-spacing:-.03em}
  .he-bg{grid-template-columns:repeat(2,minmax(0,1fr));order:0}
  .he-ru{order:0}
  .hp-lg.cl{width:100%;margin-top:12px}
@@ -2080,7 +2080,7 @@ function rwTxt(o){
     return typeof v==="number"?`${v.toLocaleString(lang)} ${n}`:`${n}`}).join(" + ");
 }
 Object.assign(RW,{DynamicStarAgents:["Agente Dynamic Star","Dynamic Star Agent"],DreamPoints:["Dream Points","Dream Points"],ManagerAccessory:["Accesorio de mánager","Manager Accessory"],
-  DreamPointBoost:["Impulso de DP","Dream Point Boost"],SpecialCoaches:["Entrenador especial","Special Coach"],FitnessCoaches:["Entrenador físico","Fitness Coach"],TechnicalCoaches:["Entrenador técnico","Technical Coach"],GKCoaches:["Entrenador de arqueros","GK Coach"],FormBoosts:["Impulso de forma","Form Boost"],Physios:["Fisio","Physio"],Scouts:["Ojeador","Scout"],Agents:["Agente","Agent"],DreamStarAgents:["Agente Dream Star","Dream Star Agent"]});
+  DreamPointBoost:["Potenciador de puntos Dream","Dream Point Boost"],SpecialCoaches:["Entrenador especial","Special Coach"],FitnessCoaches:["Entrenador físico","Fitness Coach"],TechnicalCoaches:["Entrenador técnico","Technical Coach"],GKCoaches:["Entrenador de arqueros","GK Coach"],FormBoosts:["Potenciador de forma","Form Boost"],Physios:["Fisio","Physio"],Scouts:["Ojeador","Scout"],Agents:["Agente","Agent"],DreamStarAgents:["Agente Dream Star","Dream Star Agent"]});
 const RWR=["common","rare","legendary"], RWR_T={common:["común","Common"],rare:["raro","Rare"],legendary:["legendario","Legendary"]};
 const SVGI=d=>`<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`;
 const HP_CLK=SVGI("M15 1H9v2h6zm-4 13h2V8h-2zm8.03-6.61 1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42C16.07 4.74 14.12 4 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61M12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7");
@@ -2140,7 +2140,8 @@ function hpOne(k,v,label){
   let r=null,q=1; if(Array.isArray(v)){const i=Math.max(v.findIndex(c=>c>0),0); r=RWR[i]; q=v[i]||1} else {if(ic[k]) r=ic[k].r[0]; if(typeof v==="number") q=v}
   if(typeof v==="string"&&!label) return "";
   const f=ic[k]?ic[k].f:null, src=f?`eventos/premios/${ic[k].r.includes(r)?r:ic[k].r[0]}_${f}.png`:"";
-  const lb=label||(Array.isArray(v)&&r?(L?`${RWR_T[r][1]} ${n}`:`${n} ${RWR_T[r][0]}`):n);
+  const sinRar=!L&&(k==="DreamPointBoost"||k==="FormBoosts"); // en español se llaman igual sin importar la rareza
+  const lb=label||(Array.isArray(v)&&r&&!sinRar?(L?`${RWR_T[r][1]} ${n}`:`${n} ${RWR_T[r][0]}`):n);
   return `<div class="hp-it">${src?`<div><img src="${src}" alt="" loading="lazy">${q>1?`<span class="hp-cnt">×${q}</span>`:""}</div>`:""}<p class="hp-lb">${esc(lb)}</p></div>`;
 }
 
@@ -2244,7 +2245,7 @@ function clReward(s){
   const m=/^([\d,]+)\s+(Coins?|Gems?)$/i.exec(s); if(m) return hpOne(/coin/i.test(m[2])?"Coins":"Gems",Number(m[1].replace(/,/g,"")));
   const r=/^(Common|Rare|Legendary)\s+(.+?)(?:\s+[+x×]\S+)?$/i.exec(s);
   if(r){const key=CL_MAP[r[2]]||r[2], i=RWR.indexOf(r[1].toLowerCase()), v=[0,0,0]; v[i]=1;
-    const suf=(/\s([+x×]\S+)$/.exec(s)||[])[1]||"", lb=lang==="es"&&RW[key]?`${RW[key][0]} ${RWR_T[RWR[i]][0]}${suf?" "+suf:""}`:s; return hpOne(key,v,lb)}
+    const suf=(/\s([+x×]\S+)$/.exec(s)||[])[1]||"", lb=lang==="es"&&RW[key]?`${RW[key][0]}${key==="DreamPointBoost"||key==="FormBoosts"?"":" "+RWR_T[RWR[i]][0]}${suf?" "+suf:""}`:s; return hpOne(key,v,lb)}
   return `<div class="hp-it"><p class="hp-lb">${esc(s)}</p></div>`;
 }
 function openClassic(x,all){
