@@ -5,6 +5,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '23 9 * * *'   # todos los días ~06:23 hora argentina: trae lo nuevo de la base de hung1001
 
 permissions:
   contents: write
@@ -27,18 +29,22 @@ jobs:
           if find subir -type f ! -iname 'readme*' | grep -q .; then echo "si=1" >> "$GITHUB_OUTPUT"; fi
 
       - uses: actions/setup-python@v5
-        if: steps.hay.outputs.si
         with:
           python-version: '3.12'
 
-      - name: Procesar archivos del juego
+      - run: pip install -r tools/requirements.txt
+
+      - name: Procesar archivos del juego (si se subieron a subir/)
         if: steps.hay.outputs.si
+        run: python tools/actualizar.py
+
+      - name: Traer jugadores, versiones y fotos nuevas de la base de hung1001
+        if: github.event_name != 'push' || steps.hay.outputs.si
         run: |
-          pip install -r tools/requirements.txt
-          python tools/actualizar.py
+          python tools/bajar_hung.py
+          python tools/desde_hung.py
 
       - name: Guardar los cambios
-        if: steps.hay.outputs.si
         run: |
           git config user.name "dls-ermer-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

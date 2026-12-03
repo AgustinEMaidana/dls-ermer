@@ -174,6 +174,9 @@ def marcos_y_banderas(fe):
             if tp == 'dynamic_world_stars' and suf == '_border_bc': nm = 'playercard_dynamic_world_stars_04_border_bc.ftc'
             im = png(nm.replace(' ', '')) or png(nm)
             if im is not None: save(alpha(im, use), f'{tp}_{tag}.webp'); n += 1
+    for lv in range(1, 8):   # bordes de las Dynamic Star según su nivel dinámico
+        im = png(f'playercard_dynamic_world_stars_0{lv}_border_bc.ftc')
+        if im is not None: save(alpha(im, False), f'dynamic_world_stars_br{lv}.webp'); n += 1
     if 'playercard_legendary_gold_shadow.ftc' in fe: save(png('playercard_legendary_gold_shadow.ftc'), 'shadow.webp', 80)
     if 'playercard_starbg.ftc' in fe: png('playercard_starbg.ftc').save(os.path.join(out, 'starbg.webp'), 'WEBP', quality=90)
     log(f'{n} imágenes de marcos')
