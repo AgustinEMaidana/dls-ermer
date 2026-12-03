@@ -9,6 +9,7 @@ Formato de cada jugador en players.json:
 import json, os, sys, time
 sys.path.insert(0, os.path.dirname(__file__))
 import actualizar as A
+import fotos_versiones as FV
 
 H = os.path.join(A.DATOS, 'hung')
 TIPOS = {'classic': 'C', 'dynamicstar': 'DS', 'champion': 'CP', 'champion26': 'WW', 'team2025': 'T25', 'team2026': 'T26',
@@ -28,6 +29,7 @@ def vorden(key):  # "v122026" -> 202612
     return int(key[3:7]) * 100 + int(key[1:3])
 
 def main():
+    FV.actualizar_indice()
     P = json.load(open(os.path.join(H, 'players.json'), encoding='utf-8'))
     V = json.load(open(os.path.join(H, 'player_versions.json'), encoding='utf-8'))
     G = {g['key']: g for g in json.load(open(os.path.join(H, 'game_versions.json'), encoding='utf-8'))}
@@ -61,15 +63,23 @@ def main():
     ix = {k: i for i, k in enumerate(claves)}
     nombres = [G.get(k, {}).get('label', k).replace('(', '· ').replace(')', '').strip() for k in claves]
     nombres = [f"{n.split('· ')[1]} · {n.split(' ')[0]}" if '· ' in n else n for n in nombres]
+    base = [v for v in V if v.get('card_type') in (None, 'normal')]
+    # foto de cada carta en cada versión vieja (igual que hung): ref de hoja, 0 = silueta, nada = la foto actual
+    cpv = {}
+    for v in base:
+        if v['version_key'] != claves[-1]: cpv.setdefault(v['version_key'], []).append(v['player_id'])
+    fotos_v = FV.preparar(cpv, A.log)
     cartas = {}
-    for v in V:
-        if v.get('card_type') not in (None, 'normal'): continue
+    for v in base:
         fila = cartas.setdefault(str(v['player_id']), [None] * len(claves))
-        fila[ix[v['version_key']]] = [v.get('pos') or 'CM', s10(v.get('stats') or {}), v.get('final_ovr')]
-    json.dump({'versiones': nombres, 'cartas': cartas}, open(os.path.join(A.SITE, 'historial.json'), 'w', encoding='utf-8'),
+        celda = [v.get('pos') or 'CM', s10(v.get('stats') or {}), v.get('final_ovr')]
+        f = fotos_v.get((v['player_id'], v['version_key']))
+        if f is not None: celda.append(f)
+        fila[ix[v['version_key']]] = celda
+    json.dump({'versiones': nombres, 'claves': claves, 'cartas': cartas}, open(os.path.join(A.SITE, 'historial.json'), 'w', encoding='utf-8'),
               separators=(',', ':'), ensure_ascii=False)
     actual = nombres[-1]
-    json.dump({'nombre': actual}, open(os.path.join(A.SITE, 'version.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    json.dump({'nombre': actual, 'versiones': nombres, 'claves': claves}, open(os.path.join(A.SITE, 'version.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     A.log(f'historial: {len(claves)} versiones ({nombres[0]} … {actual})')
 
 if __name__ == '__main__':

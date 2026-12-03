@@ -747,9 +747,7 @@ const CONFIG = {
    Los jugadores se cargan de players.json (extraído de game.pak de DLS, versión 160).
    Formato por jugador: [id, idBase, nombre, país ISO, club, pos, pos2, pie, altura, peso, nacimiento, rareza, tipo, año, [atributos x10]]
    Atributos: aceleración, velocidad, resistencia, fuerza, entrada, control, disparo, pase, reacciones (GK), manejo (GK) */
-const VERSIONS = [
-  {id:"160", game:"DLS 26", build:"v160", tag:{es:"Datos del juego",en:"Game data"}, latest:true}
-];
+const VERSIONS = [{id:"actual", label:"", latest:true}];   // se completa con version.json (la más nueva primero)
 
 const EVENTS = [
   {kind:"season", icon:"i-snow", color:"#2b7de9", name:{es:"Pase de temporada de invierno",en:"Winter Season Pass"}, start:"2026-11-04T12:00:00Z", end:"2026-12-05T16:00:00Z",
@@ -866,9 +864,9 @@ const trunc1=v=>(Math.floor(v*10+1e-9)/10).toFixed(1);
 /* Fotos: todas en un sprite (fotos.webp), en una grilla de FOTOS.cols columnas. idx: id del jugador -> posición */
 /* Fotos en hojas de fotos/: "sN" = cuadradas 16 columnas, "wN" = apaisadas (cartas especiales) 12 columnas.
    p.ph = "hoja:posición:filas" (viene en players.json) */
-const photoSet=p=>p.ph?(p.ph[0]==="w"?"esp":"base"):null;
+const photoSet=p=>p.ph?(p.ph.split("/").pop()[0]==="w"?"esp":"base"):null;
 const photoOf=p=>!!p.ph;
-const spriteStyle=p=>{const [k,i,rows]=p.ph.split(":"),cols=k[0]==="w"?12:16,n=+i,c=n%cols,r=Math.floor(n/cols);
+const spriteStyle=p=>{const [k,i,rows]=p.ph.split(":"),cols=k.split("/").pop()[0]==="w"?12:16,n=+i,c=n%cols,r=Math.floor(n/cols);
   return `background-image:url(fotos/${k}.webp);background-size:${cols*100}% ${rows*100}%;background-position:${c/(cols-1)*100}% ${rows>1?r/(rows-1)*100:0}%`};
 const face=p=>photoOf(p)?`<span class="ph" style="${spriteStyle(p)}"></span>`:`<span class="mono">${esc(initials(p.name))}</span>`;
 const emojiFlag=cc=>!cc?"":/^[a-z]{2}$/.test(cc)?String.fromCodePoint(...[...cc.toUpperCase()].map(c=>127397+c.charCodeAt(0))):cc.startsWith("gb-")?"\u{1F3F4}":"";
@@ -916,8 +914,21 @@ function loadPlayers(rows){
   });
   const seen=new Set(ALL.map(p=>p.type)); TYPES.splice(0,TYPES.length,...TYPE_ORDER.filter(x=>seen.has(x)));
 }
-const DATA = {get [VERSIONS[0].id](){return ALL}};
-const cur = ()=>ALL;
+/* Versiones viejas: mismas cartas base con los atributos, el OVR y la foto que tenían en esa versión (historial.json) */
+const VCACHE={};
+const isLatest=ver=>!VERSIONS.length||ver===VERSIONS[0].id;
+function dataOf(ver){
+  if(isLatest(ver)||!HIST||!HIST.claves) return ALL;
+  if(VCACHE[ver]) return VCACHE[ver];
+  const vi=HIST.claves.indexOf(ver); if(vi<0) return ALL;
+  return VCACHE[ver]=ALL.filter(p=>!p.special&&HIST.cartas[p.id]&&HIST.cartas[p.id][vi]).map(p=>{
+    const [pos,s10,fo,ph]=HIST.cartas[p.id][vi], stats={}; FILE_KEYS.forEach((k,i)=>stats[k]=s10[i]/10);
+    let precise=ovrOf(pos,stats); if(fo!=null&&Math.floor(precise+1e-9)!==fo) precise=fo;
+    const ovr=Math.floor(precise+1e-9), rar=ovr<=69?"COM":ovr<=79?"RAR":"LEG";
+    return {...p,pos,stats,precise,ovr,rar,type:rar,ph:ph===undefined?p.ph:(ph||null),market:null,removed:false,ver};
+  });
+}
+const cur = ()=>dataOf(F.ver);
 
 /* ============ HELPERS ============ */
 const $=s=>document.querySelector(s);
@@ -1041,14 +1052,15 @@ function fillSelects(){
   pos.value=F.pos;
   $("#fType").innerHTML=`<option value="">${t("allTypes")}</option>`+TYPES.map(x=>`<option value="${x}">${t("t"+x)}</option>`).join("");
   $("#fType").value=F.type;
-  $("#fVersion").innerHTML=VERSIONS.map(v=>`<option value="${v.id}">${v.build} (${v.game}) · ${v.tag[lang]}${v.latest?" ★":""}</option>`).join("");
+  $("#fVersion").innerHTML=VERSIONS.map(v=>`<option value="${v.id}">${esc(v.label)}${v.latest?" ★":""}</option>`).join("");
   $("#fVersion").value=F.ver;
   renderSortMenu();
 }
 function renderVersionCard(){
   const vf=$("#fVersion").closest(".field"); if(vf) vf.hidden=VERSIONS.length<2;
   const v=VERSIONS.find(x=>x.id===F.ver);
-  $("#verTitle").textContent=v.label||`${v.game} · ${v.build} · ${v.tag[lang]}`;
+  $("#verTitle").textContent=v.label;
+  $("#statusTabs").hidden=!v.latest;
   const s=$("#verSub"); s.textContent=v.latest?t("latestData"):t("oldData"); s.classList.toggle("old",!v.latest);
 }
 function renderSortMenu(){
@@ -1256,7 +1268,7 @@ function readUrl(){
   try{const p=new URLSearchParams(location.search);
     if(p.has("q"))F.q=p.get("q"); if(p.has("pos"))F.pos=p.get("pos"); if(p.has("type"))F.type=p.get("type"); if(p.has("country"))F.country=p.get("country"); if(p.has("club"))F.club=p.get("club"); if(p.has("foot"))F.foot=p.get("foot");
     if(p.has("ovr"))F.ovr=p.get("ovr").split("-").map(Number); if(p.has("h"))F.h=p.get("h").split("-").map(Number);
-    if(p.has("status")){const s=p.get("status");F.status=["ingame","market","nomarket","removed"].includes(s)?s:""} if(p.has("sort")&&SORTS[p.get("sort")])F.sort=p.get("sort"); if(p.has("v")&&DATA[p.get("v")])F.ver=p.get("v");
+    if(p.has("status")){const s=p.get("status");F.status=["ingame","market","nomarket","removed"].includes(s)?s:""} if(p.has("sort")&&SORTS[p.get("sort")])F.sort=p.get("sort"); if(p.has("v")&&VERSIONS.some(x=>x.id===p.get("v")))F.ver=p.get("v");
   }catch(e){}
 }
 function resetAll(){F={...structuredClone(DEFAULTS),ver:F.ver,sort:F.sort};shown=CONFIG.pageSize;syncControls();render()}
@@ -1290,7 +1302,7 @@ $("#ribbon").addEventListener("click",e=>{const b=e.target.closest("[data-ev]");
 let qT; $("#fQ").addEventListener("input",e=>{clearTimeout(qT);qT=setTimeout(()=>update({q:e.target.value.trim()}),120)});
 $("#fPos").onchange=e=>update({pos:e.target.value});
 $("#fType").onchange=e=>update({type:e.target.value});
-$("#fVersion").onchange=e=>{update({ver:e.target.value});renderVersionCard()};
+$("#fVersion").onchange=async e=>{const ver=e.target.value; if(!isLatest(ver)){$("#grid").innerHTML=`<div class="empty panel" style="grid-column:1/-1"><h3>${t("loading")}</h3></div>`; await loadHist()} update({ver}); renderVersionCard()};
 $("#fFav").onchange=e=>update({fav:e.target.checked});
 $("#fHid").onchange=e=>update({hid:e.target.checked});
 $("#fFoot").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#fFoot button").forEach(x=>x.setAttribute("aria-pressed",x===b));update({foot:b.dataset.v})});
@@ -1358,7 +1370,7 @@ const SIM = {
 const ABBR = {es:{spd:"VEL",acc:"ACE",sta:"RES",str:"FUE",ctl:"CON",pas:"PAS",sht:"DIS",tck:"ENT",han:"MAN",ref:"REA"},
               en:{spd:"SPE",acc:"ACC",sta:"STA",str:"STR",ctl:"CON",pas:"PAS",sht:"SHO",tck:"TAC",han:"GKH",ref:"GKR"}};
 const S = {id:null, d:{}, sel:null, dec:store.get("simDec",false)};
-const simData = ()=>DATA[VERSIONS[0].id];
+const simData = ()=>cur();
 const simP = ()=>S.id?simData().find(p=>p.id===S.id):null;
 const keysOf = p=>p.pos==="GK"?GK_KEYS:OUT_KEYS;
 const isGK = p=>p.pos==="GK";
@@ -1536,7 +1548,7 @@ const NEAR={CF:["SS"],SS:["CF","AM"],LW:["LM","SS"],RW:["RM","SS"],LM:["LW","LWB
 const TEAM_DEF=()=>({name:t("teamDefault"),form:"4-3-3",xi:Array(11).fill(null),bench:Array(7).fill(null)});
 let TEAM=store.get("team",null)||TEAM_DEF();
 const fitOf=(p,pos)=>!p?"":p.pos===pos||p.pos2===pos?"ok":(NEAR[pos]||[]).includes(p.pos)||(NEAR[pos]||[]).includes(p.pos2)?"mid":"bad";
-const byId=id=>id==null?null:cur().find(x=>x.id===String(id));
+const byId=id=>id==null?null:ALL.find(x=>x.id===String(id));
 function saveTeam(){store.set("team",TEAM)}
 function renderTeam(){
   if(!$("#teamForm").options.length) $("#teamForm").innerHTML=Object.keys(FORMS).map(f=>`<option>${f}</option>`).join("");
@@ -1557,7 +1569,7 @@ function renderTeam(){
 function openPicker(kind,i){
   const pos=kind==="xi"?FORMS[TEAM.form][i][0]:null, curId=kind==="xi"?TEAM.xi[i]:TEAM.bench[i];
   const draw=()=>{const q=norm($("#pickQ").value.trim()), only=pos&&$("#pickOnly").checked, used=new Set([...TEAM.xi,...TEAM.bench].filter(Boolean).map(String));
-    const list=cur().filter(p=>!p.hidden&&!used.has(p.id)&&(!q||norm(p.name).includes(q))&&(!only||fitOf(p,pos)!=="bad")).sort((a,b)=>b.precise-a.precise).slice(0,60);
+    const list=ALL.filter(p=>!p.hidden&&!used.has(p.id)&&(!q||norm(p.name).includes(q))&&(!only||fitOf(p,pos)!=="bad")).sort((a,b)=>b.precise-a.precise).slice(0,60);
     $("#pickList").innerHTML=list.map(p=>`<button type="button" data-pick="${p.id}"><span class="o">${p.ovr}</span>${flagEl(p)}<span class="nm"><b>${esc(p.name)}</b><span>${p.pos}${p.pos2?" / "+p.pos2:""} · ${cardLabel(p)}</span></span>${pos?`<span class="fit ${fitOf(p,pos)}"></span>`:""}</button>`).join("")||`<p class="dev-hint">${t("emptyT")}</p>`};
   openDlg(`${t("pickTitle")}${pos?" · "+pos:""}`,`<div class="control"><svg class="i muted"><use href="#i-search"/></svg><input id="pickQ" type="search" autocomplete="off" placeholder="${t("searchPh")}"></div>
     ${pos?`<label class="check sm" style="margin-top:8px" for="pickOnly"><input type="checkbox" id="pickOnly" checked>${t("onlyPos")}</label>`:""}
@@ -1595,7 +1607,12 @@ async function boot(){
   applyTheme(store.get("theme",null));
   $("#grid").innerHTML=`<div class="empty panel" style="grid-column:1/-1"><h3>${t("loading")}</h3></div>`;
   try{BANDERAS=await (await fetch("banderas.json")).json()}catch(e){}
-  try{const v=await (await fetch("version.json")).json(); if(v&&v.nombre) VERSIONS[0].label=v.nombre}catch(e){}
+  try{const v=await (await fetch("version.json")).json();
+    if(v&&v.claves&&v.claves.length) VERSIONS.splice(0,VERSIONS.length,...v.claves.map((id,i)=>({id,label:v.versiones[i],latest:i===v.claves.length-1})).reverse());
+    else if(v&&v.nombre) VERSIONS[0].label=v.nombre;
+  }catch(e){}
+  DEFAULTS.ver=F.ver=VERSIONS[0].id;
+  { const qv=new URLSearchParams(location.hash.split("?")[1]||location.search).get("v"); if(qv&&!isLatest(qv)) await loadHist(); }
   let rows=window.PLAYERS_DATA;
   if(!rows){ try{ rows=await (await fetch("players.json")).json() }catch(e){ rows=[] } }
   loadPlayers(rows);
