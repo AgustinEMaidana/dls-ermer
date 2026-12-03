@@ -56,6 +56,18 @@ def costo(e):
         if isinstance(n, (int, float)) and n > 0 and n not in out: out.append(n)
     return out
 
+def img(url, nombre):
+    """Baja una imagen fija (medallas, formaciones…) a site/eventos/premios/ una sola vez."""
+    carpeta = os.path.join(LOGOS, 'premios'); os.makedirs(carpeta, exist_ok=True)
+    ruta = os.path.join(carpeta, nombre)
+    if not os.path.exists(ruta):
+        try:
+            b = bajar(url, 20)
+            if len(b) > 100: open(ruta, 'wb').write(b)
+        except Exception as e:
+            print('  sin imagen', url, e); return None
+    return 'eventos/premios/' + nombre
+
 def torneo(e):
     return {
         'id': e['id'], 'n': nombres(e.get('names')), 'tn': nombres(e.get('typeNames')),
@@ -66,6 +78,9 @@ def torneo(e):
         'draft': e.get('draft'), 'costo': costo(e), 'compra': any(isinstance(c, dict) and c.get('iap') for c in (e.get('entryCost') or [])) if isinstance(e.get('entryCost'), list) else False,
         'xp': e.get('xpScale'), 'vidas': e.get('lives'), 'reglas': e.get('rules'),
         'premios': e.get('rewards'), 'partido': e.get('matchRewards'),
+        'fmt': e.get('format'), 'entradas': e.get('maxEntries'), 'vidas_ko': e.get('knockoutLives'),
+        'tf': e.get('teamFees') or [], 'ec': e.get('entryCost'),
+        'forms': [img(f'https://dls-hung1001.io.vn/images/formations/{f}.webp', f'form_{f}.webp') for f in ((e.get('draft') or {}).get('formations') or [])],
     }
 
 ICONOS = {'Physios': ('physio', 'clr'), 'FitnessCoaches': ('fitness', 'clr'), 'TechnicalCoaches': ('technical', 'clr'), 'Scouts': ('scout', 'clr'),
@@ -87,6 +102,8 @@ def iconos():
             b = bajar(url, 20)
             if b[:4] in (b'\x89PNG', b'RIFF'): open(ruta, 'wb').write(b)
         except Exception as e: print('  sin ícono', nombre, e)
+    for m in ('bronze', 'silver', 'gold'): img(f'https://media.dls-hung1001.io.vn/seasons/medals/{m}.png', f'medal_{m}.png')
+    img('https://media.dls-hung1001.io.vn/seasons/xp_coin.webp', 'xp_coin.webp')
     return {k: {'f': v[0], 'r': [RAR[c] for c in v[1]]} for k, v in ICONOS.items()}
 
 def premios_pases():
