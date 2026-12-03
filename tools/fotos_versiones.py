@@ -56,6 +56,13 @@ def de_version(d, pid, v):
     if str(pid) in d['current']: return f'player-{pid}'
     return None
 
+def guardar(b, ruta):
+    """Guarda la foto como .webp (algunas fotos viejas de hung vienen en PNG)."""
+    if b[:4] == b'RIFF': open(ruta, 'wb').write(b)
+    else:
+        import io
+        Image.open(io.BytesIO(b)).save(ruta, 'WEBP', quality=90, method=4)
+
 def bajar(nombres, carpeta, log=print):
     os.makedirs(carpeta, exist_ok=True)
     faltan = [n for n in nombres if not os.path.exists(os.path.join(carpeta, n + '.webp'))]
@@ -67,8 +74,8 @@ def bajar(nombres, carpeta, log=print):
             try:
                 req = urllib.request.Request(WEB + n, headers={'User-Agent': 'Mozilla/5.0'})
                 with urllib.request.urlopen(req, timeout=20) as r: b = r.read()
-                if b[:4] == b'RIFF':
-                    open(os.path.join(carpeta, n + '.webp'), 'wb').write(b)
+                if b[:4] == b'RIFF' or b[:4] == b'\x89PNG':
+                    guardar(b, os.path.join(carpeta, n + '.webp'))
                     hechas[0] += 1
                     if hechas[0] % 1000 == 0: log(f'  {hechas[0]}/{len(faltan)}')
                     return

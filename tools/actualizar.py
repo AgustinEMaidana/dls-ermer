@@ -126,8 +126,8 @@ def fotos(rows, files):
                         req = urllib.request.Request(FOTOS_WEB.format(id=pid, suf=suf), headers={'User-Agent': 'Mozilla/5.0'})
                         with urllib.request.urlopen(req, timeout=20) as r:
                             b = r.read()
-                        if b[:4] == b'RIFF':
-                            open(os.path.join(FOTOS_CACHE, pid + '.webp'), 'wb').write(b); reg[pid] = f'player-{pid}{suf}'; return True
+                        if b[:4] in (b'RIFF', b'\x89PNG'):
+                            FV.guardar(b, os.path.join(FOTOS_CACHE, pid + '.webp')); reg[pid] = f'player-{pid}{suf}'; return True
                         break
                     except urllib.error.HTTPError as e:
                         if e.code == 404: break
