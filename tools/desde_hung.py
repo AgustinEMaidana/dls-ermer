@@ -55,6 +55,7 @@ def main():
         if p.get('hidden'): nac = '1900-01-01'          # la página oculta estos por defecto
         cc = (p.get('flag_code') or pais_cc.get(p.get('country')) or '').lower() or None
         club = p.get('team_name') if p.get('team_name') not in (None, '', 'Free Agent') else None
+        if not club and p.get('squads'): club = p['squads'][0]   # sin club: el equipo donde está en el juego (por ejemplo su selección)
         rows.append([p['id'], (base_de.get(clave(p)) or base_nom.get(nom(p) + (p.get('birth_year'),))) if especial else None, nombre, cc, club, p.get('pos') or 'CM', p.get('sec_pos'),
                      FOOT.get(p.get('foot'), 'R'), p.get('height'), p.get('weight'), nac,
                      'LEG' if especial else rareza(fo), TIPOS.get(tipo, 'SPE') if especial else rareza(fo),
