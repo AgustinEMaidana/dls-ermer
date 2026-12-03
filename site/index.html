@@ -506,6 +506,7 @@ footer p{margin:0;color:var(--muted);font-size:12.5px;max-width:60ch}
 .pick-list .nm b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pick-list .nm span{font-size:12px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.fl-emo{background:none!important;display:inline-flex;align-items:center;justify-content:center;font-size:.9em;line-height:1}
 </style>
 
 </head>
@@ -870,8 +871,9 @@ const photoOf=p=>!!p.ph;
 const spriteStyle=p=>{const [k,i,rows]=p.ph.split(":"),cols=k[0]==="w"?12:16,n=+i,c=n%cols,r=Math.floor(n/cols);
   return `background-image:url(fotos/${k}.webp);background-size:${cols*100}% ${rows*100}%;background-position:${c/(cols-1)*100}% ${rows>1?r/(rows-1)*100:0}%`};
 const face=p=>photoOf(p)?`<span class="ph" style="${spriteStyle(p)}"></span>`:`<span class="mono">${esc(initials(p.name))}</span>`;
+const emojiFlag=cc=>!cc?"":/^[a-z]{2}$/.test(cc)?String.fromCodePoint(...[...cc.toUpperCase()].map(c=>127397+c.charCodeAt(0))):cc.startsWith("gb-")?"\u{1F3F4}":"";
 let BANDERAS={"cols":16,"rows":14,"idx":{}};   // se carga de banderas.json
-const flagEl=(p,cls="fl")=>{const i=BANDERAS.idx[p.nid];if(i==null) return `${flagEl(p)}`;const c=i%BANDERAS.cols,r=Math.floor(i/BANDERAS.cols);return `<span class="${cls}" style="background-position:${c/(BANDERAS.cols-1)*100}% ${r/(BANDERAS.rows-1)*100}%"></span>`};
+const flagEl=(p,cls="fl")=>{const i=BANDERAS.idx[p.nid];if(i==null) return `<span class="${cls} fl-emo">${emojiFlag(p.cc)}</span>`;const c=i%BANDERAS.cols,r=Math.floor(i/BANDERAS.cols);return `<span class="${cls}" style="background-position:${c/(BANDERAS.cols-1)*100}% ${r/(BANDERAS.rows-1)*100}%"></span>`};
 const FRAME={COM:"common",RAR:"rare",LEG:"legendary_gold",SPE:"legendary_gold",CP:"modern_classic",WW:"champions_2026",C:"classic",DS:"dynamic_world_stars",T25:"toty2025",T26:"toty2025",KOS:"kickoffstars",DS25:"dreamstar2025",DS26:"dreamstar2026",WCH:"world_cup_heroes",KO:"kickoffstars",SP:"seasonpass",CH:"cultheroes"};
 const PRICE={forward:[15,15,80,45,85,95,105,120,145,170,200,235,275,320,370,430,490,555,630,710,795,885,980,1080,1190,1300,1420,1550,1680,1820,1965,2115,2275,2440,2610,2785,2970],
   midfield:[15,15,60,15,65,70,85,100,120,140,170,205,240,280,330,380,440,500,565,640,715,800,890,985,1080,1185,1300,1415,1535,1665,1800,1935,2085,2235,2390,2555,2730],
@@ -910,7 +912,7 @@ function loadPlayers(rows){
     const stats={}; FILE_KEYS.forEach((k,i)=>stats[k]=s10[i]/10);
     let precise=ovrOf(pos,stats);
     if(fo!=null && Math.floor(precise+1e-9)!==fo) precise=fo;   // OVR final de la base (incluye el nivel dinámico de las Dynamic Star)
-    return {id:String(id),base:base==null?null:String(base),special:base!=null,hidden:String(born).startsWith("1900"),nid,ph,market:mk==null?null:!!mk,removed:!!ret,dyn:dyn??null,plate:(plate||name.split(" ").slice(-1)[0]||name).replace("Moy\ufffd\ufffd","Moyà"),name,cc,club,pos,pos2,foot,h,w,born,rar,type,year,stats,precise,ovr:Math.floor(precise+1e-9)};   // el juego muestra el OVR sin redondear (88.8 -> 88)
+    return {id:String(id),base:base==null?null:String(base),special:base!=null,hidden:String(born).startsWith("1900"),nid,ph,market:mk==null?null:!!mk,removed:!!ret,dyn:dyn??null,plate:String(plate||name.split(" ").slice(-1)[0]||name).replace("Moy\ufffd\ufffd","Moyà"),name,cc,club,pos,pos2,foot,h,w,born,rar,type,year,stats,precise,ovr:Math.floor(precise+1e-9)};   // el juego muestra el OVR sin redondear (88.8 -> 88)
   });
   const seen=new Set(ALL.map(p=>p.type)); TYPES.splice(0,TYPES.length,...TYPE_ORDER.filter(x=>seen.has(x)));
 }

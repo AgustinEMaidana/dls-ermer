@@ -16,6 +16,10 @@ TIPOS = {'classic': 'C', 'dynamicstar': 'DS', 'champion': 'CP', 'champion26': 'W
          'seasonpass': 'SP', 'cultheroes': 'CH'}
 FOOT = {'Right': 'R', 'Left': 'L', 'Both': 'B'}
 
+def placa(g):  # hung guarda el nombre de la placa como texto o como {'n': 'Nombre'}
+    if isinstance(g, dict): g = g.get('n')
+    return str(g).strip() if g else ''
+
 def rareza(ovr): return 'COM' if ovr <= 69 else 'RAR' if ovr <= 79 else 'LEG'
 def s10(st, gk=False):
     g = lambda k: int(st.get(k) or 0)
@@ -38,7 +42,7 @@ def main():
     for p in P:
         tipo = p['card_type']; especial = tipo != 'normal'
         fo = p.get('final_ovr') or p.get('rating') or 0
-        nombre = ' '.join(x for x in (p.get('fname'), p.get('lname')) if x).strip() or p.get('name') or ''
+        nombre = ' '.join(str(x) for x in (p.get('fname'), p.get('lname')) if x).strip() or str(p.get('name') or '')
         nac = f"{p.get('birth_year') or 1900:04d}-{p.get('birth_month') or 1:02d}-{p.get('birth_day') or 1:02d}"
         if p.get('hidden'): nac = '1900-01-01'          # la página oculta estos por defecto
         cc = (p.get('flag_code') or '').lower() or None
@@ -47,7 +51,7 @@ def main():
                      FOOT.get(p.get('foot'), 'R'), p.get('height'), p.get('weight'), nac,
                      'LEG' if especial else rareza(fo), TIPOS.get(tipo, 'SPE') if especial else rareza(fo),
                      int(p['year']) if especial and str(p.get('year') or '').isdigit() else None,
-                     s10(p.get('stats') or {}, p.get('pos') == 'GK'), cc2nid.get(cc), p.get('game_name') or p.get('lname') or nombre,
+                     s10(p.get('stats') or {}, p.get('pos') == 'GK'), cc2nid.get(cc), placa(p.get('game_name')) or str(p.get('lname') or nombre),
                      None, fo, None if p.get('on_market') is None else int(bool(p['on_market'])), int(bool(p.get('retired'))), p.get('dynamic_level')])
     A.log(f'{len(rows)} cartas de hung1001')
     A.fotos(rows, {})
