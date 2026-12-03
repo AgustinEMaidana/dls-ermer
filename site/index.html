@@ -857,6 +857,9 @@ let cmp = [];
 let page = 1;
 
 const POS_GROUPS = {GK:["GK"],DF:["CB","LB","RB","LWB","RWB"],MF:["DM","CM","AM","LM","RM"],FW:["LW","RW","SS","CF"]};
+/* Abreviaturas en español (como el juego en español); los datos siguen usando los códigos en inglés */
+const POS_ES={GK:"POR",LB:"LI",RB:"LD",CB:"DFC",LWB:"CRI",RWB:"CRD",DM:"MCD",CM:"MC",LM:"MI",RM:"MD",AM:"MCO",LW:"EI",RW:"ED",SS:"SD",CF:"DC"};
+const posL=x=>x?(lang==="es"?POS_ES[x]||x:x):"";
 const POS_NAMES = {es:{GK:"Portero",CB:"Defensa central",LB:"Lateral izquierdo",RB:"Lateral derecho",DM:"Mediocentro defensivo",CM:"Mediocentro",AM:"Mediapunta",LM:"Volante izquierdo",RM:"Volante derecho",LW:"Extremo izquierdo",RW:"Extremo derecho",SS:"Segundo delantero",CF:"Delantero centro",LWB:"Carrilero izquierdo",RWB:"Carrilero derecho"},
   en:{GK:"Goalkeeper",CB:"Centre-back",LB:"Left-back",RB:"Right-back",DM:"Defensive mid",CM:"Central mid",AM:"Attacking mid",LM:"Left mid",RM:"Right mid",LW:"Left wing",RW:"Right wing",SS:"Second striker",CF:"Centre forward",LWB:"Left wing-back",RWB:"Right wing-back"}};
 const TYPE_ORDER = ["COM","RAR","LEG","DS","CP","WW","WCH","T26","T25","DS25","DS26","CH","KO","KOS","SP","C","SPE"];
@@ -922,7 +925,7 @@ function dcard(p,ovr,dev,pct){
     <img class="dsh" src="cartas/shadow.webp" alt=""><img src="cartas/${f}_${d?"dbg":"bg"}.webp" alt="">${ph}<img src="cartas/${f}_${d?"dbr":p.type==="DS"&&p.dyn?"br"+Math.min(7,Math.max(1,p.dyn)):"br"}.webp" alt="">
     <span class="dring"${d?' style="--pct:100"':""}></span><span class="dbadge${d?" star":""}"></span><span class="dovr${d?" mx":""}">${o}</span>
     ${p.special&&p.year?`<span class="dyr">${p.type==="KO"?"DLS26":p.type==="KOS"?"2027":p.year}</span>`:""}
-    <span class="dnm">${esc(sur)}</span><span class="dfl">${flagEl(p)}</span><span class="dpos${p.pos.length>2?" l3":""}">${p.pos}</span>
+    <span class="dnm">${esc(sur)}</span><span class="dfl">${flagEl(p)}</span><span class="dpos${posL(p.pos).length>2?" l3":""}">${posL(p.pos)}</span>
     ${st?`<span class="dstars">${st.n===3?'<i class="sm"></i><i></i><i class="sm"></i>':"<i></i>"}</span>`:""}
   </div>`;
 }
@@ -1027,13 +1030,13 @@ function render(){
 function card(p){
   const fav=favs.has(p.id), sel=cmp.includes(p.id);
   const pct=Math.round((p.precise-Math.floor(p.precise))*100);
-  return `<article class="pc${sel?" sel":""}" style="--tier:${tierVar(p.type)}" data-id="${p.id}" tabindex="0" role="button" aria-label="${esc(p.name)}, ${p.pos}, OVR ${p.ovr}">
+  return `<article class="pc${sel?" sel":""}" style="--tier:${tierVar(p.type)}" data-id="${p.id}" tabindex="0" role="button" aria-label="${esc(p.name)}, ${posL(p.pos)}, OVR ${p.ovr}">
     <button class="fav" type="button" data-act="fav" aria-pressed="${fav}" aria-label="${fav?t("remFav"):t("addFav")}">${icon("i-star")}</button>
     <div class="pc-top">${dcard(p)}</div>
     <div class="pc-body">
       <div class="prec" title="${t("preciseOvr")}"><span>${trunc1(p.precise)}</span><span class="bar"><i style="width:${pct}%"></i></span><span>${Math.floor(p.precise)+1}</span></div>
       <p class="pc-name" title="${esc(p.name)}">${esc(p.name)}</p>
-      <div class="tags"><span class="tag" style="background:${POS_COL(p.pos)};color:#111">${p.pos}</span><span class="tag" style="background:var(--tier);color:${LIGHT_TEXT.has(p.type)||["COM","C"].includes(p.type)?"#fff":"#111"}">${cardLabel(p)}</span></div>
+      <div class="tags"><span class="tag" style="background:${POS_COL(p.pos)};color:#111">${posL(p.pos)}</span><span class="tag" style="background:var(--tier);color:${LIGHT_TEXT.has(p.type)||["COM","C"].includes(p.type)?"#fff":"#111"}">${cardLabel(p)}</span></div>
       <div class="pc-foot"><span class="pc-meta">${p.removed?`<span class="mk r" title="${t("mkRemoved")}">${icon("i-ban")}</span>`:p.market?`<span class="mk m" title="${t("mkMarket")}">${icon("i-cart")}</span>`:`<span class="mk n" title="${t("mkNo")}">${icon("i-lock")}</span>`}${flagEl(p)}<span class="t">${esc(countryName(p.cc))}</span></span><span style="display:flex;gap:4px"><button class="mini-up" type="button" data-act="sim" aria-label="${t("toSim")}" title="${t("toSim")}">${icon("i-bolt")}</button><button class="cmp-btn" type="button" data-act="cmp" aria-pressed="${sel}" aria-label="${t("pickCmp")}">${icon("i-cmp")}<span class="tx">${t("cmpShort")}</span></button></span></div>
     </div></article>`;
 }
@@ -1044,7 +1047,7 @@ function renderStatus(base){
 function activeChips(){
   const c=[];
   if(F.q) c.push(["q",`“${F.q}”`]);
-  if(F.pos) c.push(["pos",F.pos.startsWith("g:")?t("g"+F.pos.slice(2)):F.pos]);
+  if(F.pos) c.push(["pos",F.pos.startsWith("g:")?t("g"+F.pos.slice(2)):posL(F.pos)]);
   if(F.type) c.push(["type",t("t"+F.type)]);
   if(F.country) c.push(["country",flag(F.country)+" "+countryName(F.country)]);
   if(F.club) c.push(["club",F.club]);
@@ -1071,7 +1074,7 @@ function renderTray(){
 /* ============ CONTROLES ============ */
 function fillSelects(){
   const pos=$("#fPos");
-  pos.innerHTML=`<option value="">${t("allPos")}</option>`+Object.entries(POS_GROUPS).map(([g,arr])=>`<optgroup label="${t("g"+g)}"><option value="g:${g}">${t("g"+g)} (${lang==="es"?"todos":"all"})</option>${arr.map(p=>`<option value="${p}">${p} · ${POS_NAMES[lang][p]}</option>`).join("")}</optgroup>`).join("");
+  pos.innerHTML=`<option value="">${t("allPos")}</option>`+Object.entries(POS_GROUPS).map(([g,arr])=>`<optgroup label="${t("g"+g)}"><option value="g:${g}">${t("g"+g)} (${lang==="es"?"todos":"all"})</option>${arr.map(p=>`<option value="${p}">${posL(p)} · ${POS_NAMES[lang][p]}</option>`).join("")}</optgroup>`).join("");
   pos.value=F.pos;
   $("#fType").innerHTML=`<option value="">${t("allTypes")}</option>`+TYPES.map(x=>`<option value="${x}">${t("t"+x)}</option>`).join("");
   $("#fType").value=F.type;
@@ -1188,7 +1191,7 @@ function openPlayer(id){
       <div class="radar-wrap" style="margin-top:12px">${radarSvg([p],["var(--accent)"])}</div></div>
     <div>
       <dl class="info">
-        <div><dt>${t("position")}</dt><dd>${p.pos} · ${POS_NAMES[lang][p.pos]}${p.pos2?` / ${p.pos2}`:""}</dd></div>
+        <div><dt>${t("position")}</dt><dd>${posL(p.pos)} · ${POS_NAMES[lang][p.pos]}${p.pos2?` / ${posL(p.pos2)}`:""}</dd></div>
         <div><dt>${t("preciseOvr")}</dt><dd>${trunc1(p.precise)}</dd></div>
         <div><dt>${t("nation")}</dt><dd>${flagEl(p)} ${esc(countryName(p.cc))}</dd></div>
         <div><dt>${t("club")}</dt><dd>${esc(p.club||t("noClub"))}</dd></div>
@@ -1235,7 +1238,7 @@ function openCompare(){
   const row=(label,vals,num=true)=>{const nums=vals.map(v=>typeof v==="number"?v:null);const best=num?Math.max(...nums.filter(v=>v!=null)):null;
     return `<tr><td>${label}</td>${vals.map(v=>`<td class="${num&&v===best&&nums.filter(x=>x===best).length===1?"best":""}">${v??"—"}</td>`).join("")}</tr>`};
   openDlg(t("navCompare"),`
-    <div class="cmp-head" style="grid-template-columns:repeat(${ps.length},minmax(0,1fr))">${ps.map((p,i)=>`<div class="cmp-p"><span class="sw" style="background:${CMP_COLORS[i]}"></span><span class="o">${p.ovr}</span><div style="min-width:0"><div class="nm">${esc(p.name)}</div><div class="sub">${p.pos} · ${flag(p.cc)} ${esc(p.club||t("noClub"))}</div></div></div>`).join("")}</div>
+    <div class="cmp-head" style="grid-template-columns:repeat(${ps.length},minmax(0,1fr))">${ps.map((p,i)=>`<div class="cmp-p"><span class="sw" style="background:${CMP_COLORS[i]}"></span><span class="o">${p.ovr}</span><div style="min-width:0"><div class="nm">${esc(p.name)}</div><div class="sub">${posL(p.pos)} · ${flag(p.cc)} ${esc(p.club||t("noClub"))}</div></div></div>`).join("")}</div>
     <div class="radar-wrap">${radarSvg(ps,CMP_COLORS)}</div>
     <div class="tbl-wrap"><table class="cmp"><thead><tr><th></th>${ps.map((p,i)=>`<th style="color:${CMP_COLORS[i]}">${esc(p.name.split(" ").slice(-1)[0])}</th>`).join("")}</tr></thead><tbody>
       ${row(t("preciseOvr"),ps.map(p=>+trunc1(p.precise)))}
@@ -1571,7 +1574,7 @@ $("#pPhys").onclick=()=>preset("fit"); $("#pTech").onclick=()=>preset("tech"); $
 (function simCombo(){
   const input=$("#simQ"), list=$("#lSim"); let items=[], idx=-1;
   const open=()=>{const q=norm(input.value.trim()); items=simData().filter(p=>!p.hidden&&(!q||norm(p.name).includes(q))).sort((a,b)=>b.precise-a.precise).slice(0,40); idx=-1;
-    list.innerHTML=items.length?items.map((p,i)=>`<li role="option" id="sim-o${i}" data-i="${i}" aria-selected="false">${flagEl(p)}<span>${esc(p.name)}</span><span class="n">${p.pos} · ${p.ovr}</span></li>`).join(""):`<li aria-disabled="true" style="color:var(--muted)">—</li>`;
+    list.innerHTML=items.length?items.map((p,i)=>`<li role="option" id="sim-o${i}" data-i="${i}" aria-selected="false">${flagEl(p)}<span>${esc(p.name)}</span><span class="n">${posL(p.pos)} · ${p.ovr}</span></li>`).join(""):`<li aria-disabled="true" style="color:var(--muted)">—</li>`;
     list.hidden=false; input.setAttribute("aria-expanded","true")};
   const close=()=>{list.hidden=true;input.setAttribute("aria-expanded","false");const p=simP();input.value=p?p.name:""};
   const pick=i=>{const p=items[i]; if(p){selectSim(p.id); list.hidden=true; input.blur()}};
@@ -1592,7 +1595,7 @@ $("#pPhys").onclick=()=>preset("fit"); $("#pTech").onclick=()=>preset("tech"); $
   input.setAttribute("role","combobox"); input.setAttribute("aria-controls","lQ"); input.setAttribute("aria-autocomplete","list");
   const open=()=>{const q=norm(input.value.trim()); if(q.length<2){list.hidden=true;return}
     items=cur().filter(p=>(!p.hidden||F.hid)&&norm(p.name).includes(q)).sort((a,b)=>b.precise-a.precise).slice(0,30); idx=-1;
-    list.innerHTML=items.length?items.map((p,i)=>`<li role="option" data-i="${i}" aria-selected="false"><span class="av" style="--tier:${tierVar(p.type)}">${photoOf(p)?`<span class="ph" style="${spriteStyle(p)}"></span>`:esc(initials(p.name))}</span><span>${esc(p.name)}<br><small style="color:var(--muted)">${esc(cardLabel(p))}</small></span><span class="n">${p.pos} · <b>${p.ovr}</b></span></li>`).join(""):`<li aria-disabled="true" style="color:var(--muted)">${t("emptyT")}</li>`;
+    list.innerHTML=items.length?items.map((p,i)=>`<li role="option" data-i="${i}" aria-selected="false"><span class="av" style="--tier:${tierVar(p.type)}">${photoOf(p)?`<span class="ph" style="${spriteStyle(p)}"></span>`:esc(initials(p.name))}</span><span>${esc(p.name)}<br><small style="color:var(--muted)">${esc(cardLabel(p))}</small></span><span class="n">${posL(p.pos)} · <b>${p.ovr}</b></span></li>`).join(""):`<li aria-disabled="true" style="color:var(--muted)">${t("emptyT")}</li>`;
     list.hidden=false; input.setAttribute("aria-expanded","true")};
   const close=()=>{list.hidden=true;input.setAttribute("aria-expanded","false")};
   const pick=i=>{const p=items[i]; if(!p) return; close(); input.blur(); closeOverlays(); openPlayer(p.id)};
@@ -1629,7 +1632,7 @@ function renderTeam(){
   $("#teamForm").value=TEAM.form; $("#teamName").value=TEAM.name;
   const F=FORMS[TEAM.form];
   $("#pitch").innerHTML=`<span class="box t"></span><span class="box b"></span>`+F.map(([pos,x,y],i)=>{const p=byId(TEAM.xi[i]);
-    return `<button class="slot" type="button" data-slot="${i}" style="left:${x}%;top:${y}%" aria-label="${pos}">${p?dcard(p):`<span class="empty-s">+</span>`}<span class="lbl3">${p?`<span class="fit ${fitOf(p,pos)}"></span>`:""}${pos}</span></button>`}).join("");
+    return `<button class="slot" type="button" data-slot="${i}" style="left:${x}%;top:${y}%" aria-label="${posL(pos)}">${p?dcard(p):`<span class="empty-s">+</span>`}<span class="lbl3">${p?`<span class="fit ${fitOf(p,pos)}"></span>`:""}${posL(pos)}</span></button>`}).join("");
   $("#bench").innerHTML=TEAM.bench.map((id,i)=>{const p=byId(id);return `<button class="slot" type="button" data-bench="${i}">${p?dcard(p):`<span class="empty-s">+</span>`}<span class="lbl3">${p?esc(p.plate||p.name):"SUP"}</span></button>`}).join("");
   const xi=TEAM.xi.map(byId), fill=xi.filter(Boolean), avg=a=>a.length?a.reduce((s,p)=>s+p.precise,0)/a.length:0;
   const grp=g=>F.map((f,i)=>[f[0],xi[i]]).filter(([pos,p])=>p&&g.includes(pos)).map(([,p])=>p);
@@ -1644,7 +1647,7 @@ function openPicker(kind,i){
   const pos=kind==="xi"?FORMS[TEAM.form][i][0]:null, curId=kind==="xi"?TEAM.xi[i]:TEAM.bench[i];
   const draw=()=>{const q=norm($("#pickQ").value.trim()), only=pos&&$("#pickOnly").checked, used=new Set([...TEAM.xi,...TEAM.bench].filter(Boolean).map(String));
     const list=ALL.filter(p=>!p.hidden&&!used.has(p.id)&&(!q||norm(p.name).includes(q))&&(!only||fitOf(p,pos)!=="bad")).sort((a,b)=>b.precise-a.precise).slice(0,60);
-    $("#pickList").innerHTML=list.map(p=>`<button type="button" data-pick="${p.id}"><span class="o">${p.ovr}</span>${flagEl(p)}<span class="nm"><b>${esc(p.name)}</b><span>${p.pos}${p.pos2?" / "+p.pos2:""} · ${cardLabel(p)}</span></span>${pos?`<span class="fit ${fitOf(p,pos)}"></span>`:""}</button>`).join("")||`<p class="dev-hint">${t("emptyT")}</p>`};
+    $("#pickList").innerHTML=list.map(p=>`<button type="button" data-pick="${p.id}"><span class="o">${p.ovr}</span>${flagEl(p)}<span class="nm"><b>${esc(p.name)}</b><span>${posL(p.pos)}${p.pos2?" / "+posL(p.pos2):""} · ${cardLabel(p)}</span></span>${pos?`<span class="fit ${fitOf(p,pos)}"></span>`:""}</button>`).join("")||`<p class="dev-hint">${t("emptyT")}</p>`};
   openDlg(`${t("pickTitle")}${pos?" · "+pos:""}`,`<div class="control"><svg class="i muted"><use href="#i-search"/></svg><input id="pickQ" type="search" autocomplete="off" placeholder="${t("searchPh")}"></div>
     ${pos?`<label class="check sm" style="margin-top:8px" for="pickOnly"><input type="checkbox" id="pickOnly" checked>${t("onlyPos")}</label>`:""}
     ${curId!=null?`<button class="btn" type="button" id="pickRemove" style="margin-top:8px">${icon("i-x")}${t("removeP")}</button>`:""}
